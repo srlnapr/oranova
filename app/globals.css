@@ -1,26 +1,238 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-sky-top: #BFD9EE;
+  --bg-sky-mid: #DDEBF2;
+  --bg-sage-bottom: #C9DDC4;
+
+  --accent-primary: #2F5D3A;
+  --accent-primary-hover: #264A2F;
+  --accent-primary-light: #437D50;
+  --accent-secondary: #8FB58A;
+  --accent-brand: #F2A65A;
+  --accent-brand-soft: #FDEBD9;
+
+  --text-heading: #1F2A37;
+  --text-body: #5B6B7A;
+  --text-muted: #8292A1;
+
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --card-border: rgba(255, 255, 255, 0.72);
+  --card-shadow: 0 20px 60px rgba(47, 93, 58, 0.12);
+  --card-shadow-hover: 0 28px 70px rgba(47, 93, 58, 0.18);
+  --card-radius: 24px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-gino-sky-top: #BFD9EE;
+  --color-gino-sky-mid: #DDEBF2;
+  --color-gino-sage: #C9DDC4;
+  --color-gino-green: #2F5D3A;
+  --color-gino-green-light: #437D50;
+  --color-gino-sage-accent: #8FB58A;
+  --color-gino-citrus: #F2A65A;
+  --color-gino-citrus-soft: #FDEBD9;
+
+  --color-gino-heading: #1F2A37;
+  --color-gino-body: #5B6B7A;
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #BFD9EE 0%, #DDEBF2 35%, #E6F0EB 70%, #C9DDC4 100%);
+  background-attachment: fixed;
+  color: var(--text-body);
+  font-family: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Atmospheric cloud overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 25%, rgba(255, 255, 255, 0.5) 0%, transparent 45%),
+    radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 85%, rgba(201, 221, 196, 0.4) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Reusable Gino Utilities */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1), background 300ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.glass-card-static {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px rgba(47, 93, 58, 0.06);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.625rem;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  box-shadow: 0 10px 24px rgba(47, 93, 58, 0.22);
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(47, 93, 58, 0.28);
+}
+
+.btn-primary .btn-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 9999px;
+  background-color: var(--accent-primary-light);
+  color: #ffffff;
+  transition: transform 300ms ease;
+}
+
+.btn-primary:hover .btn-icon-circle {
+  transform: translateX(2px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: var(--text-heading);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  box-shadow: 0 4px 16px rgba(47, 93, 58, 0.06);
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.88);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(47, 93, 58, 0.1);
+  color: var(--accent-primary);
+}
+
+.section-title {
+  color: var(--text-heading);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.section-subtitle {
+  color: var(--text-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-align: center;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: var(--accent-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 10px rgba(47, 93, 58, 0.05);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Float slow animation for Gino hero product */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none !important;
+  }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
