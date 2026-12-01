@@ -1,32 +1,108 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Calculator,
   GitFork,
   TrendingUp,
   PieChart,
   ArrowRight,
-  ShieldCheck,
   CheckCircle2,
-  DollarSign,
-  Package,
-  Layers,
   Sparkles,
-  Scale,
-  Factory
+  Factory,
+  ShieldCheck,
+  Package,
+  Layers
 } from "lucide-react";
 import { hitungAbcBatch, hitungBep } from "@/lib/calc";
 
-export default function InternalOverviewPage() {
+function InternalOverviewContent() {
+  const searchParams = useSearchParams();
+  const akun = searchParams.get("akun") || "manajemen";
   const abc = hitungAbcBatch(45000);
-  const bep = hitungBep(450, 84, 20240500);
+  const bep = hitungBep(450, 84, 20240500, 9);
 
   return (
     <div className="space-y-8">
-      {/* 4 KPI Top Cards matching the screenshot style */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* 4 KPI Top Cards — Berbeda sesuai akun Manajemen vs Auditor */}
+      {akun === "auditor" ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="bg-white rounded-3xl p-6 border-2 border-[#2F5D3A]/40 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-[#5B6B7A] text-xs">
+                <span className="font-medium">Batch Lolos QC &amp; Traceable</span>
+                <div className="w-7 h-7 rounded-full bg-[#FAF6EF] flex items-center justify-center text-[#2F5D3A]">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="mt-3 text-3xl sm:text-4xl font-light text-[#1F2A37] tracking-tight">
+                6 <span className="text-lg font-normal text-[#5B6B7A]">Batch</span>
+              </div>
+              <div className="mt-1 text-xs text-[#2F5D3A] font-semibold">100% terikat ID setoran pemasok</div>
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#FAF6EF] text-[11px] text-[#5B6B7A]">
+              Uji ketebalan 40 μm &amp; kuat tarik SNI
+            </div>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-[#5B6B7A] text-xs">
+                <span className="font-medium">Pemasok Terverifikasi</span>
+                <div className="w-7 h-7 rounded-full bg-[#FAF6EF] flex items-center justify-center text-[#D98238]">
+                  <GitFork className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="mt-3 text-3xl sm:text-4xl font-light text-[#1F2A37] tracking-tight">
+                18 <span className="text-lg font-normal text-[#5B6B7A]">Mitra</span>
+              </div>
+              <div className="mt-1 text-xs text-[#5B6B7A]">15 UMKM, 2 Industri, 1 Bank Sampah</div>
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#FAF6EF] text-[11px] text-[#5B6B7A]">
+              7.042 kg limbah kulit terdokumentasi
+            </div>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-[#5B6B7A] text-xs">
+                <span className="font-medium">Net ECA Value (+Ampas)</span>
+                <div className="w-7 h-7 rounded-full bg-[#FAF6EF] flex items-center justify-center text-[#2F5D3A]">
+                  <PieChart className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="mt-3 text-2xl sm:text-3xl font-light text-[#1F2A37] tracking-tight">
+                Rp {(2967778).toLocaleString("id-ID")}
+              </div>
+              <div className="mt-1 text-xs text-[#2F5D3A] font-medium">Termasuk Rp 112rb ampas kompos</div>
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#FAF6EF] text-[11px] text-[#5B6B7A]">
+              Per batch standar (12.780 kantong)
+            </div>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-[#5B6B7A] text-xs">
+                <span className="font-medium">Kepatuhan PSPK 1 &amp; 2</span>
+                <div className="w-7 h-7 rounded-full bg-[#FAF6EF] flex items-center justify-center text-[#2F5D3A]">
+                  <CheckCircle2 className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="mt-3 text-2xl sm:text-3xl font-light text-[#2F5D3A] tracking-tight font-semibold">
+                WBCSD Compliant
+              </div>
+              <div className="mt-1 text-xs text-[#5B6B7A]">Scope 3 &amp; Avoided Emissions terpisah</div>
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#FAF6EF] text-[11px] text-[#5B6B7A]">
+              Anti-greenwashing disclaimer aktif
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Card 1: Biaya Variabel */}
         <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
           <div>
@@ -112,6 +188,7 @@ export default function InternalOverviewPage() {
           </div>
         </div>
       </div>
+      )}
 
       {/* Main Grid: Alur Produksi ABC & Contrast Target BEP Card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -135,7 +212,7 @@ export default function InternalOverviewPage() {
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div className="p-4 rounded-2xl bg-[#FAF6EF]/60 border border-[#E2D7C3] text-center space-y-1">
               <div className="w-8 h-8 rounded-full bg-white mx-auto flex items-center justify-center text-[#D98238] shadow-sm">
-                🍊
+                <Package className="w-4 h-4" />
               </div>
               <div className="text-xs font-bold text-[#1F2A37] pt-1">1. Sortasi Kulit</div>
               <div className="text-[11px] font-semibold text-[#2F5D3A]">Rp 250.000</div>
@@ -144,7 +221,7 @@ export default function InternalOverviewPage() {
 
             <div className="p-4 rounded-2xl bg-[#FAF6EF]/60 border border-[#E2D7C3] text-center space-y-1">
               <div className="w-8 h-8 rounded-full bg-white mx-auto flex items-center justify-center text-[#2F5D3A] shadow-sm">
-                ⚡
+                <Factory className="w-4 h-4" />
               </div>
               <div className="text-xs font-bold text-[#1F2A37] pt-1">2. Heat Pump</div>
               <div className="text-[11px] font-semibold text-[#2F5D3A]">Rp 88.197</div>
@@ -153,11 +230,11 @@ export default function InternalOverviewPage() {
 
             <div className="p-4 rounded-2xl bg-[#FAF6EF]/60 border border-[#E2D7C3] text-center space-y-1">
               <div className="w-8 h-8 rounded-full bg-white mx-auto flex items-center justify-center text-[#D98238] shadow-sm">
-                🧪
+                <Layers className="w-4 h-4" />
               </div>
               <div className="text-xs font-bold text-[#1F2A37] pt-1">3. Formulasi</div>
               <div className="text-[11px] font-semibold text-[#2F5D3A]">Rp 658.746</div>
-              <div className="text-[10px] text-[#5B6B7A]">Gliserol & Gula/Pati</div>
+              <div className="text-[10px] text-[#5B6B7A]">Gliserol &amp; Gula/Pati</div>
             </div>
 
             <div className="p-4 rounded-2xl bg-white border-2 border-[#2F5D3A] text-center space-y-1 shadow-sm">
@@ -186,9 +263,9 @@ export default function InternalOverviewPage() {
         {/* Right: Contrast Dark Green BEP Target Card */}
         <div className="lg:col-span-4 bg-[#2F5D3A] text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-md flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between text-xs text-white/80 uppercase tracking-wider font-semibold">
-              <span>PENYERAPAN TITIK IMPAS (BEP)</span>
-              <span>📈</span>
+            <div className="flex items-center justify-between text-xs text-white/80 font-medium">
+              <span>Penyerapan Titik Impas (BEP)</span>
+              <TrendingUp className="w-4 h-4 text-[#FF8F1F]" />
             </div>
 
             <div className="mt-4 text-center">
@@ -319,5 +396,13 @@ export default function InternalOverviewPage() {
         </Link>
       </div>
     </div>
+  );
+}
+
+export default function InternalOverviewPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-xs text-[#5B6B7A]">Memuat Panel Akuntansi...</div>}>
+      <InternalOverviewContent />
+    </Suspense>
   );
 }

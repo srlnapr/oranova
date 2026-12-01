@@ -15,8 +15,8 @@ export function HowItWorksContrast() {
   const steps = [
     {
       num: "1",
-      title: "UMKM Setor Kulit Jeruk",
-      desc: "Setiap setoran kulit ditimbang, difoto, dan diberi ID Setoran unik. Pemilik usaha jeruk peras dibayar tunai/transfer Rp 500/kg.",
+      title: "Pemasok Setor Kulit Jeruk",
+      desc: "Pemasok limbah (UMKM minuman jeruk, industri olahan buah, dan bank sampah) menimbang, memfoto, dan mencatat setoran ber-ID unik dengan insentif waktu nyata.",
       badge: "Inklusi Ekonomi",
       icon: Store,
     },
@@ -30,29 +30,29 @@ export function HowItWorksContrast() {
     {
       num: "3",
       title: "Ritel Memesan Kantong",
-      desc: "Kantong ramah lingkungan didistribusikan ke gerai dengan cap QR ID Batch tercetak rapi di bagian bawah kantong.",
+      desc: "Kantong ramah lingkungan (opsional cetak logo tinta kedelai) didistribusikan ke gerai dengan cap QR ketertelusuran ID Batch tercetak rapi di bawah kantong.",
       badge: "Logistik B2B",
       icon: QrCode,
     },
     {
       num: "4",
       title: "Sertifikat Dampak Terbit Otomatis",
-      desc: "Laporan Scope 3 Kategori 1 dan emisi metana yang dihindari langsung terakumulasi ke portal ritel, siap diekspor ke format PSPK 2.",
+      desc: "Sertifikat dampak berisi data jejak Scope 3 Kategori 1 dan emisi metana yang dihindari langsung terakumulasi ke portal ritel, siap diekspor ke format PSPK 2.",
       badge: "Siap Audit ESG",
       icon: FileText,
     },
   ];
 
   return (
-    <section id="cara-kerja" className="py-28 bg-gradient-to-b from-[#2F5D3A] via-[#285032] to-[#24462C] text-white relative overflow-hidden">
+    <section id="cara-kerja" className="scroll-mt-20 py-14 lg:py-16 bg-gradient-to-b from-[#2F5D3A] via-[#285032] to-[#24462C] text-white relative overflow-hidden">
       {/* Soft atmospheric ambient glow */}
       <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-[#8FB58A]/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-10 -left-10 w-[450px] h-[450px] bg-[#F2A65A]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Top Eyebrow */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#DDEBF2] text-xs font-semibold mb-4">
             <SparkleIcon className="w-3.5 h-3.5 text-[#F2A65A]" />
             <span>Alur Sirkular Terintegrasi</span>
@@ -65,11 +65,11 @@ export function HowItWorksContrast() {
 
         {/* Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
+
           {/* Left Column: Interactive Frosted Glass Simulator Card */}
           <div className="lg:col-span-5">
             <div className="bg-white/10 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 border border-white/20 shadow-2xl space-y-6">
-              
+
               {/* Card Header with Sim Badge */}
               <div className="flex items-center justify-between pb-4 border-b border-white/15">
                 <div className="flex items-center gap-2.5">
@@ -136,7 +136,7 @@ export function HowItWorksContrast() {
                 </div>
 
                 <div className="bg-white/10 p-3.5 rounded-2xl border border-white/15">
-                  <p className="text-[11px] text-[#DDEBF2]">Insentif ke UMKM</p>
+                  <p className="text-[11px] text-[#DDEBF2]">Insentif ke Pemasok</p>
                   <p className="text-lg font-normal text-white tabular-nums mt-1 font-mono font-semibold">
                     {formatRupiah(Math.round(insentifUmkm))}
                   </p>
@@ -144,21 +144,10 @@ export function HowItWorksContrast() {
                 </div>
               </div>
 
-              {/* Action Button inside Simulator */}
-              <div className="pt-2">
-                <Link
-                  href="/ritel"
-                  className="w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-full bg-white text-[#2F5D3A] font-semibold text-sm transition-all hover:bg-[#DDEBF2] shadow-lg text-center group"
-                >
-                  <span>Buka di Dashboard Klien Ritel</span>
-                  <span className="w-5 h-5 rounded-full bg-[#2F5D3A] text-white flex items-center justify-center group-hover:translate-x-1 transition-transform">
-                    <ArrowRight className="w-3 h-3" />
-                  </span>
-                </Link>
-                <p className="text-[10px] text-center text-white/60 mt-2.5">
-                  * Parameter rumus merujuk pada standar IPCC 2006 & Batóri et al. (2019)
-                </p>
-              </div>
+              {/* Footer Note */}
+              <p className="text-[11px] text-center text-white/70 pt-2 border-t border-white/15">
+                * Parameter rumus merujuk pada standar IPCC 2006 AR6 &amp; Batóri et al. (2019)
+              </p>
 
             </div>
           </div>

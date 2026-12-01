@@ -27,7 +27,7 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
-      
+
       {/* Back and Title */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E2D7C3]">
         <Link
@@ -118,7 +118,7 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          
+
           {/* Komponen 1 */}
           <div className="p-5 rounded-2xl bg-[#FAF6EF] border border-[#E2D7C3]/70 space-y-2">
             <div className="flex items-center justify-between">

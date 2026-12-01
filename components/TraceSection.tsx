@@ -29,11 +29,11 @@ export function TraceSection() {
   };
 
   return (
-    <section id="lacak" className="py-24 lg:py-32 relative">
+    <section id="lacak" className="scroll-mt-20 py-12 lg:py-16 relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-8">
           <div className="eyebrow-pill mb-4">
             <QrCode className="w-3.5 h-3.5 text-[#2F5D3A]" />
             <span>Ketertelusuran End-to-End</span>
@@ -112,7 +112,7 @@ export function TraceSection() {
 
             {/* 3 Steps Chain: UMKM -> Batch -> Ritel */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-              
+
               {/* Node 1: UMKM Pemasok */}
               <div className="bg-white/70 backdrop-blur-md rounded-2xl p-5 border border-white/80 shadow-sm flex flex-col justify-between">
                 <div>
@@ -182,10 +182,10 @@ export function TraceSection() {
                   </div>
                 </div>
                 <Link
-                  href="/ritel"
+                  href="/lacak/BCH-2027-011"
                   className="inline-flex items-center justify-between text-xs font-semibold text-[#2F5D3A] hover:text-[#1F2A37] mt-4 pt-3 border-t border-white/60 transition-colors"
                 >
-                  <span>Lihat di Dashboard Ritel</span>
+                  <span>Buka Detail QR Batch</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

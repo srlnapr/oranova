@@ -2,36 +2,74 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X, Sparkles, ShieldCheck } from "lucide-react";
-import { SparkleIcon } from "./DecorativeHills";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { OranovaLogo } from "./OranovaLogo";
 
 interface NavItem {
   label: string;
+  sectionId: string;
   href: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Beranda", href: "/" },
-  { label: "Lacak Kantong", href: "/lacak" },
-  { label: "Dampak ESG", href: "/ritel" },
-  { label: "Portal UMKM", href: "/umkm" },
-  { label: "Internal & HPP", href: "/internal" },
-  { label: "Metodologi", href: "/metodologi" },
+  { label: "Beranda", sectionId: "beranda", href: "/#beranda" },
+  { label: "Produk", sectionId: "produk", href: "/#produk" },
+  { label: "Alur", sectionId: "cara-kerja", href: "/#cara-kerja" },
+  { label: "Kalkulator", sectionId: "kalkulator-emisi", href: "/#kalkulator-emisi" },
+  { label: "Lacak", sectionId: "lacak", href: "/#lacak" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("beranda");
   const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+
+      if (pathname !== "/") return;
+
+      const sections = NAV_ITEMS.map((item) => item.sectionId);
+      let current = "beranda";
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 180) {
+            current = id;
+          }
+        }
+      }
+      setActiveSection(current);
     };
-    window.addEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
+
+  const handleNavClick = (e: React.MouseEvent, item: NavItem) => {
+    setMobileMenuOpen(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      setActiveSection(item.sectionId);
+      if (item.sectionId === "beranda") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const el = document.getElementById(item.sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    } else {
+      e.preventDefault();
+      router.push(item.href);
+    }
+  };
 
   return (
     <>
@@ -41,48 +79,37 @@ export function Navbar() {
           {/* Left: Brand Wordmark outside the pill */}
           <Link
             href="/"
-            className="flex items-center gap-2 group shrink-0 py-1"
+            onClick={(e) => handleNavClick(e, NAV_ITEMS[0])}
+            className="flex items-center group shrink-0 py-1 hover:opacity-90 transition-opacity"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#2F5D3A] to-[#8FB58A] flex items-center justify-center text-white shadow-md shadow-[#2F5D3A]/20 group-hover:scale-105 transition-transform">
-              <SparkleIcon className="w-4 h-4 text-[#F2A65A]" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-semibold text-lg tracking-tight text-[#1F2A37] leading-none">
-                oranova
-              </span>
-              <span className="text-[10px] tracking-wider text-[#8FB58A] font-medium uppercase mt-0.5">
-                Bioplastik Kulit Jeruk
-              </span>
-            </div>
+            <OranovaLogo subtitle="Sustainability Accounting Ledger" size="md" />
           </Link>
 
-          {/* Center: Floating Pill Navigation (~640px max width) */}
+          {/* Center: Floating Pill Navigation */}
           <nav
             aria-label="Main Navigation"
             className={`hidden md:flex items-center gap-1 px-3 py-1.5 rounded-full transition-all duration-300 ${
               scrolled
-                ? "bg-white/80 backdrop-blur-xl border border-white/90 shadow-[0_12px_36px_rgba(47,93,58,0.12)]"
-                : "bg-white/60 backdrop-blur-md border border-white/70 shadow-[0_8px_24px_rgba(47,93,58,0.06)]"
+                ? "bg-white/85 backdrop-blur-xl border border-white/95 shadow-[0_12px_36px_rgba(47,93,58,0.12)]"
+                : "bg-white/65 backdrop-blur-md border border-white/75 shadow-[0_8px_24px_rgba(47,93,58,0.06)]"
             }`}
           >
             {NAV_ITEMS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+              const isActive = pathname === "/" && activeSection === item.sectionId;
 
               return (
-                <Link
-                  key={item.href}
+                <a
+                  key={item.sectionId}
                   href={item.href}
-                  className={`text-xs font-medium px-3.5 py-1.5 rounded-full transition-all duration-200 ${
+                  onClick={(e) => handleNavClick(e, item)}
+                  className={`text-xs font-medium px-3.5 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                     isActive
                       ? "bg-[#2F5D3A] text-white shadow-sm font-semibold"
                       : "text-[#5B6B7A] hover:text-[#1F2A37] hover:bg-white/50"
                   }`}
                 >
                   {item.label}
-                </Link>
+                </a>
               );
             })}
           </nav>
@@ -139,16 +166,13 @@ export function Navbar() {
 
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
-                const isActive =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                const isActive = pathname === "/" && activeSection === item.sectionId;
 
                 return (
-                  <Link
-                    key={item.href}
+                  <a
+                    key={item.sectionId}
                     href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={(e) => handleNavClick(e, item)}
                     className={`flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm transition-all ${
                       isActive
                         ? "bg-[#2F5D3A] text-white font-medium"
@@ -157,7 +181,7 @@ export function Navbar() {
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className={`w-4 h-4 ${isActive ? "text-white" : "text-slate-400"}`} />
-                  </Link>
+                  </a>
                 );
               })}
             </div>
@@ -168,7 +192,7 @@ export function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="btn-primary w-full justify-center text-xs py-2.5"
               >
-                <span>Masuk ke Konsol (Ritel / UMKM / Internal)</span>
+                <span>Masuk ke Konsol (Ritel / Pemasok / Akuntansi)</span>
                 <span className="btn-primary-arrow">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>

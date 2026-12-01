@@ -46,17 +46,28 @@ export default function CabangPage() {
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div>
-        <span className="text-xs uppercase tracking-widest font-semibold text-emerald-800 bg-emerald-100/70 px-3 py-1 rounded-full">
-          Perbandingan Gerai MartKita
-        </span>
-        <h1 className="text-2xl lg:text-3xl font-medium text-slate-800 tracking-tight mt-1">
-          Kontribusi Dampak Lingkungan per Cabang
-        </h1>
-        <p className="text-sm text-slate-500 mt-0.5">
-          Peringkat dan kontribusi 5 gerai MartKita di Banyumas dalam adopsi bioplastik Oranova.
-        </p>
+      {/* Header + SaaS Paket Analitik Banner */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs uppercase tracking-widest font-semibold text-emerald-800 bg-emerald-100/70 px-3 py-1 rounded-full">
+              Perbandingan Gerai MartKita Group
+            </span>
+            <span className="text-[11px] font-mono font-semibold text-[#2F5D3A] bg-[#F2A65A]/20 border border-[#F2A65A]/40 px-2.5 py-0.5 rounded-full">
+              ★ Paket Analitik
+            </span>
+          </div>
+          <h1 className="text-2xl lg:text-3xl font-medium text-slate-800 tracking-tight mt-1">
+            Kontribusi Dampak Lingkungan per Cabang
+          </h1>
+          <p className="text-sm text-slate-500 mt-0.5">
+            Peringkat dan kontribusi 5 gerai MartKita (Minimarket &amp; MartKita Super) di Banyumas.
+          </p>
+        </div>
+
+        <div className="bg-white px-4 py-2.5 rounded-2xl border border-[#E2D7C3] text-xs text-[#2F5D3A] font-medium shadow-sm">
+          Termasuk paket langganan SaaS Analitik Antar-Cabang (Demo Terbuka)
+        </div>
       </div>
 
       {/* Leaderboard Grid */}

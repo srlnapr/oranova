@@ -1,18 +1,22 @@
 "use client";
 
-import React from "react";
-import { PieChart, Leaf } from "lucide-react";
+import React, { useState } from "react";
+import { Leaf, Sprout } from "lucide-react";
 
 export default function InternalEcaPage() {
+  const [ampasKgPerBatch, setAmpasKgPerBatch] = useState<number>(140);
+  const [hargaKomposPerKg, setHargaKomposPerKg] = useState<number>(800);
+
   const tapiocaCostBatch = 2895658;
   const oranovaCostBatch = 464880;
   const rawMaterialSavings = tapiocaCostBatch - oranovaCostBatch; // Rp 2.430.778
 
   const landfillTippingFeeSavings = 500 * 150;
   const socialCostOfCarbonValue = 350000;
-  const totalMonetizedEcoBenefit = landfillTippingFeeSavings + socialCostOfCarbonValue; // Rp 425.000
+  const pendapatanAmpasKompos = ampasKgPerBatch * hargaKomposPerKg; // Pendapatan sekunder ampas
+  const totalMonetizedEcoBenefit = landfillTippingFeeSavings + socialCostOfCarbonValue + pendapatanAmpasKompos;
 
-  const netEnvironmentalValueAdd = rawMaterialSavings + totalMonetizedEcoBenefit; // Rp 2.855.778 per batch
+  const netEnvironmentalValueAdd = rawMaterialSavings + totalMonetizedEcoBenefit;
 
   return (
     <div className="space-y-8">
@@ -22,10 +26,10 @@ export default function InternalEcaPage() {
           Akuntansi Biaya Lingkungan (ECA)
         </span>
         <h1 className="text-2xl lg:text-3xl font-semibold text-[#1F2A37] tracking-tight mt-1">
-          Kuantifikasi Nilai Moneter Sirkular
+          Kuantifikasi Nilai Moneter Sirkular &amp; Pendapatan Ampas
         </h1>
         <p className="text-sm text-[#5B6B7A] mt-0.5">
-          Integrasi eksternalitas lingkungan positif ke dalam laporan keuangan manajerial Oranova per batch produksi.
+          Integrasi eksternalitas lingkungan positif dan pendapatan sekunder ampas sisa ekstraksi pektin-selulosa per batch produksi.
         </p>
       </div>
 
@@ -66,7 +70,7 @@ export default function InternalEcaPage() {
               </span>
             </div>
             <p className="text-xs text-[#5B6B7A] leading-relaxed">
-              Substitusi polimer resin komersial mahal dengan selulosa & pektin kulit jeruk:
+              Substitusi polimer resin komersial mahal dengan selulosa &amp; pektin kulit jeruk:
             </p>
             <div className="space-y-1.5 text-xs text-[#5B6B7A] bg-white p-3 rounded-xl border border-[#E2D7C3] font-mono">
               <div className="flex justify-between">
@@ -87,14 +91,14 @@ export default function InternalEcaPage() {
           <div className="p-6 rounded-2xl bg-[#FAF6EF]/60 border border-[#E2D7C3] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2F5D3A]">
-                2. Manfaat Lingkungan Terkuantifikasi
+                2. Manfaat Lingkungan &amp; Pendapatan Ampas
               </span>
               <span className="font-mono text-sm font-bold text-[#2F5D3A]">
                 Rp {totalMonetizedEcoBenefit.toLocaleString("id-ID")}
               </span>
             </div>
             <p className="text-xs text-[#5B6B7A] leading-relaxed">
-              Monetisasi dampak ekologis eksternal dalam kerangka Natural Capital Accounting:
+              Monetisasi dampak ekologis dan penjualan ampas sisa ekstraksi untuk kompos:
             </p>
             <div className="space-y-1.5 text-xs text-[#5B6B7A] bg-white p-3 rounded-xl border border-[#E2D7C3] font-mono">
               <div className="flex justify-between">
@@ -105,11 +109,60 @@ export default function InternalEcaPage() {
                 <span>Social Cost of Carbon:</span>
                 <span>Rp {socialCostOfCarbonValue.toLocaleString("id-ID")}</span>
               </div>
+              <div className="flex justify-between text-[#D98238] font-semibold">
+                <span>Pendapatan Ampas Kompos ({ampasKgPerBatch} kg):</span>
+                <span>+Rp {pendapatanAmpasKompos.toLocaleString("id-ID")}</span>
+              </div>
               <div className="flex justify-between font-bold border-t border-[#FAF6EF] pt-1 text-[#2F5D3A]">
-                <span>Total Valuasi Eksternal:</span>
+                <span>Total Valuasi Eksternal &amp; Ampas:</span>
                 <span>Rp {totalMonetizedEcoBenefit.toLocaleString("id-ID")}</span>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Interactive Simulasi Pendapatan Ampas Kompos */}
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2D7C3] shadow-sm space-y-4">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#1F2A37]">
+          <Sprout className="w-4 h-4 text-[#2F5D3A]" />
+          Simulasi Pendapatan Sekunder: Penjualan Ampas Sisa Ekstraksi untuk Kompos
+        </div>
+        <p className="text-xs text-[#5B6B7A]">
+          Sesuaikan asumsi kg ampas per batch dan harga jual kompos per kg (nilai asumsi awal untuk diskusi tim):
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-[#1F2A37] flex justify-between">
+              <span>Ampas Sisa Ekstraksi per Batch (kg)</span>
+              <span className="font-mono text-[#2F5D3A]">{ampasKgPerBatch} kg</span>
+            </label>
+            <input
+              type="range"
+              min="50"
+              max="250"
+              step="10"
+              value={ampasKgPerBatch}
+              onChange={(e) => setAmpasKgPerBatch(Number(e.target.value))}
+              className="w-full accent-[#2F5D3A] h-2 bg-neutral-200 rounded-lg cursor-pointer"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-[#1F2A37] flex justify-between">
+              <span>Harga Jual Kompos per kg (Rp)</span>
+              <span className="font-mono text-[#D98238]">Rp {hargaKomposPerKg.toLocaleString("id-ID")} / kg</span>
+            </label>
+            <input
+              type="range"
+              min="0"
+              max="2000"
+              step="100"
+              value={hargaKomposPerKg}
+              onChange={(e) => setHargaKomposPerKg(Number(e.target.value))}
+              className="w-full accent-[#D98238] h-2 bg-neutral-200 rounded-lg cursor-pointer"
+            />
           </div>
         </div>
       </div>

@@ -6,14 +6,15 @@ export function ValueProposition() {
   const values = [
     {
       title: "100% Limbah, Nol Rebutan Pangan",
-      desc: "Bahan baku kami berasal murni dari kulit jeruk pasca-konsumsi kedai minuman dan pedagang es. Tidak menggunakan tepung singkong atau pati jagung yang memicu inflasi bahan pokok pangan.",
+      desc: "Bahan baku kami murni kulit jeruk pascakonsumsi dari kedai minuman, pedagang es, industri olahan buah, dan bank sampah. Kulit yang biasanya berakhir di TPA dan membusuk menjadi gas metana kini diolah jadi kantong. Tanpa tepung singkong atau pati jagung yang bisa memicu inflasi bahan pokok pangan.",
+      subStat: "± 39 g kulit jeruk diselamatkan dari TPA per kantong",
       badge: "Sirkularitas Murni",
       icon: Citrus,
       color: "bg-[#F2A65A]/15 text-[#F2A65A]",
     },
     {
       title: "Harga Masuk Akal untuk Ritel",
-      desc: "Bahan baku limbah bernilai rendah membuat biaya variabel kami sangat kompetitif (Rp 84/kantong). Struktur HPP kami hitung transparan per aktivitas (ABC), bukan ditebak.",
+      desc: "Bahan baku limbah bernilai rendah membuat biaya variabel kami sangat kompetitif (Rp 84/kantong). Struktur HPP kami hitung transparan per aktivitas (ABC), bukan ditebak, dengan harga berjenjang untuk skala kontrak nasional.",
       badge: "HPP ABC Terukur",
       icon: DollarSign,
       color: "bg-[#2F5D3A]/10 text-[#2F5D3A]",
@@ -27,7 +28,7 @@ export function ValueProposition() {
     },
     {
       title: "Data Siap Audit di Setiap Pesanan",
-      desc: "Bukan sertifikat klaim sepihak. Setiap lembar pesanan dilengkapi data emisi Scope 3 Kategori 1 dan metana TPA yang dihindari, merujuk langsung ke batch produksi dan setoran UMKM.",
+      desc: "Bukan sertifikat klaim sepihak. Setiap lembar pesanan dilengkapi sertifikat dampak berisi data jejak Scope 3 Kategori 1 dan emisi metana TPA yang dihindari (dilaporkan terpisah), merujuk langsung ke batch produksi dan setoran pemasok.",
       badge: "Kepatuhan PSPK 2",
       icon: ShieldCheck,
       color: "bg-[#2F5D3A]/10 text-[#2F5D3A]",
@@ -48,7 +49,7 @@ export function ValueProposition() {
             Lebih dari sekadar <span className="font-semibold text-[#2F5D3A]">pengganti plastik</span>.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#5B6B7A]">
-            Oranova menyatukan sains polimer organik limbah sitrus dengan sistem akuntansi keberlanjutan yang rigid.
+            Oranova Sustainability Accounting Ledger menyatukan sains polimer organik limbah sitrus dengan sistem akuntansi keberlanjutan yang rigid.
           </p>
         </div>
 
@@ -78,11 +79,17 @@ export function ValueProposition() {
                   <p className="text-base text-[#5B6B7A] leading-relaxed">
                     {v.desc}
                   </p>
+
+                  {v.subStat && (
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#2F5D3A] bg-[#2F5D3A]/10 px-3 py-1 rounded-full">
+                      <span>{v.subStat}</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="mt-7 pt-4 border-t border-white/60 flex items-center gap-2 text-xs font-medium text-[#2F5D3A]">
                   <CheckCircle2 className="w-4 h-4 text-[#8FB58A]" />
-                  <span>Diverifikasi pada parameter uji pilot 2027</span>
+                  <span>Target uji laboratorium pilot 2027</span>
                 </div>
               </div>
             );

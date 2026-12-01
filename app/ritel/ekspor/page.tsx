@@ -115,14 +115,19 @@ export default function EksporPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs uppercase tracking-widest font-semibold text-emerald-800 bg-emerald-100/70 px-3 py-1 rounded-full">
-            Sustainability Reporting Data Pack
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-xs uppercase tracking-widest font-semibold text-emerald-800 bg-emerald-100/70 px-3 py-1 rounded-full">
+              Sustainability Reporting Data Pack
+            </span>
+            <span className="text-[11px] font-mono font-semibold text-[#2F5D3A] bg-[#F2A65A]/20 border border-[#F2A65A]/40 px-2.5 py-0.5 rounded-full">
+              ★ Paket Analitik
+            </span>
+          </div>
           <h1 className="text-2xl lg:text-3xl font-medium text-slate-800 tracking-tight mt-1">
-            Ekspor Pengungkapan PSPK 2 (Scope 3)
+            Ekspor Pengungkapan PSPK 1 &amp; PSPK 2
           </h1>
           <p className="text-sm text-slate-500 mt-0.5">
-            Format data pelaporan iklim sesuai IAI PSPK 2 Kategori 1 (Purchased Goods & Services) dan Pengelolaan Limbah.
+            Termasuk paket langganan SaaS: memisahkan inventaris Scope 3 Kategori 1 dengan informasi tambahan emisi yang dihindari (WBCSD / GHG Protocol).
           </p>
         </div>
 

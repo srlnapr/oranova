@@ -191,10 +191,10 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                 </div>
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#F2A65A] font-semibold">
-                    Tingkat 3 · Sumber Limbah Kulit ({batchSetorans.length} Setoran UMKM)
+                    Tingkat 3 · Sumber Limbah Kulit ({batchSetorans.length} Setoran Pemasok)
                   </span>
                   <h3 className="text-base font-semibold text-[#1F2A37]">
-                    Kemitraan Pedagang Jeruk Peras Banyumas
+                    Kemitraan Pemasok Limbah Kulit Jeruk Banyumas
                   </h3>
                 </div>
               </div>
@@ -246,7 +246,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
           {selectedSetoran && (
             <div className="glass-card p-6 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/60">
-                <span className="text-xs font-semibold text-[#1F2A37]">Rincian Setoran UMKM</span>
+                <span className="text-xs font-semibold text-[#1F2A37]">Rincian Setoran Pemasok</span>
                 <span className="text-[10px] font-mono bg-[#2F5D3A]/10 text-[#2F5D3A] px-2 py-0.5 rounded-full font-semibold">
                   {selectedSetoran.status}
                 </span>
@@ -254,7 +254,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <span className="text-[#5B6B7A] block text-[11px]">Nama Usaha Mitra</span>
+                  <span className="text-[#5B6B7A] block text-[11px]">Nama Pemasok Mitra</span>
                   <span className="font-semibold text-sm text-[#1F2A37]">{selectedSetoran.umkmNama}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -277,7 +277,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
 
               <div className="pt-3 border-t border-white/60">
                 <Link
-                  href="/umkm"
+                  href="/pemasok"
                   className="btn-ghost w-full text-center !py-2.5 !text-xs"
                 >
                   Lihat Portal Pemasok UMKM

@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import {
   Layers,
   GitFork,
@@ -13,51 +13,77 @@ import {
   ArrowLeft,
   Menu,
   X,
-  Sparkles,
   Bell,
-  Plus,
   ShieldCheck
 } from "lucide-react";
+import { OranovaLogo } from "@/components/OranovaLogo";
 
-export default function InternalLayout({ children }: { children: React.ReactNode }) {
+type AkunInternal = "manajemen" | "auditor";
+
+const INTERNAL_ACCOUNTS: Record<AkunInternal, {
+  label: string;
+  namaUser: string;
+  jabatan: string;
+  inisial: string;
+  fokus: string;
+  defaultHref: string;
+}> = {
+  manajemen: {
+    label: "Tim Manajemen",
+    namaUser: "Tim Akuntansi Oranova",
+    jabatan: "Oranova Ledger: Panel Manajemen & HPP ABC",
+    inisial: "TM",
+    fokus: "Fokus: HPP ABC, Sensitivitas BEP & Ampas Kompos",
+    defaultHref: "/internal/hpp?akun=manajemen",
+  },
+  auditor: {
+    label: "Auditor & Juri IAI",
+    namaUser: "Dewan Juri & Auditor",
+    jabatan: "Oranova Ledger: Panel Verifikasi & Audit Trail",
+    inisial: "IA",
+    fokus: "Fokus: Ledger 3 Tingkat, ECA & Kepatuhan PSPK 2",
+    defaultHref: "/internal/ledger?akun=auditor",
+  },
+};
+
+function InternalLayoutInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [periode, setPeriode] = useState<"h1" | "q2" | "juni">("juni");
+
+  const paramAkun = searchParams.get("akun") as AkunInternal | null;
+  const activeAkun: AkunInternal =
+    paramAkun && INTERNAL_ACCOUNTS[paramAkun]
+      ? paramAkun
+      : pathname.startsWith("/internal/ledger") || pathname.startsWith("/internal/eca")
+      ? "auditor"
+      : "manajemen";
+
+  const account = INTERNAL_ACCOUNTS[activeAkun];
 
   const navigation = [
-    { name: "Ringkasan Internal", href: "/internal", icon: Layers, exact: true },
-    { name: "Ledger Ketertelusuran", href: "/internal/ledger", icon: GitFork },
-    { name: "Kalkulator HPP ABC", href: "/internal/hpp", icon: Calculator },
-    { name: "Simulasi BEP", href: "/internal/bep", icon: TrendingUp },
-    { name: "Akuntansi ECA", href: "/internal/eca", icon: PieChart },
-    { name: "Metodologi & Standar", href: "/metodologi", icon: BookOpen },
+    { name: "Ringkasan Internal", href: `/internal?akun=${activeAkun}`, match: "/internal", exact: true, icon: Layers },
+    { name: "Ledger Ketertelusuran", href: `/internal/ledger?akun=${activeAkun}`, match: "/internal/ledger", icon: GitFork },
+    { name: "Kalkulator HPP ABC", href: `/internal/hpp?akun=${activeAkun}`, match: "/internal/hpp", icon: Calculator },
+    { name: "Simulasi BEP", href: `/internal/bep?akun=${activeAkun}`, match: "/internal/bep", icon: TrendingUp },
+    { name: "Akuntansi ECA", href: `/internal/eca?akun=${activeAkun}`, match: "/internal/eca", icon: PieChart },
+    { name: "Metodologi & Standar", href: "/metodologi", match: "/metodologi", icon: BookOpen },
   ];
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#FAF6EF]">
-      {/* Sidebar Desktop (260px) */}
+      {/* Sidebar Desktop */}
       <aside className="hidden lg:flex w-64 flex-col justify-between p-6 bg-white border-r border-[#E2D7C3] shrink-0 sticky top-0 h-screen overflow-y-auto">
         <div className="space-y-6">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#2F5D3A] to-[#1F3D26] flex items-center justify-center text-white font-bold shadow-md shadow-[#2F5D3A]/20 transition-transform group-hover:scale-105">
-              OA
-            </div>
-            <div className="flex flex-col">
-              <span className="font-sans text-xl font-bold tracking-tight text-[#1F2A37]">
-                oranova<span className="text-[#F2A65A]">.</span>
-              </span>
-              <span className="text-[9px] uppercase tracking-wider font-semibold text-[#2F5D3A] -mt-1">
-                Internal Audit & HPP
-              </span>
-            </div>
+          <Link href="/" className="group hover:opacity-90 transition-opacity">
+            <OranovaLogo subtitle="Panel Akuntansi Ledger" size="md" />
           </Link>
 
-          {/* Navigation Links */}
           <nav className="space-y-1.5 pt-2">
             {navigation.map((item) => {
               const Icon = item.icon;
-              const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href);
+              const isActive = item.exact ? pathname === item.match : pathname.startsWith(item.match);
               return (
                 <Link
                   key={item.name}
@@ -76,7 +102,6 @@ export default function InternalLayout({ children }: { children: React.ReactNode
           </nav>
         </div>
 
-        {/* Bottom Production Status & CTA Button */}
         <div className="space-y-3 pt-6 border-t border-[#E2D7C3]">
           <div className="bg-[#FAF6EF] p-3.5 rounded-2xl border border-[#E2D7C3] space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-semibold text-[#1F2A37]">
@@ -96,7 +121,7 @@ export default function InternalLayout({ children }: { children: React.ReactNode
           </div>
 
           <Link
-            href="/internal/hpp"
+            href={`/internal/hpp?akun=${activeAkun}`}
             className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#2F5D3A] hover:bg-[#264A2F] text-white font-semibold text-xs shadow-sm transition-all"
           >
             <Calculator className="w-3.5 h-3.5" />
@@ -104,10 +129,10 @@ export default function InternalLayout({ children }: { children: React.ReactNode
           </Link>
 
           <Link
-            href="/"
+            href="/masuk"
             className="flex items-center justify-center gap-1 text-[11px] font-medium text-[#5B6B7A] hover:text-[#1F2A37] py-1"
           >
-            <ArrowLeft className="w-3 h-3" /> Kembali ke Landing
+            <ArrowLeft className="w-3 h-3" /> Ganti Akun / Portal
           </Link>
         </div>
       </aside>
@@ -122,7 +147,7 @@ export default function InternalLayout({ children }: { children: React.ReactNode
             oranova<span className="text-[#F2A65A]">.</span>
           </span>
           <span className="text-[10px] bg-[#2F5D3A]/10 text-[#2F5D3A] font-semibold px-2 py-0.5 rounded-full ml-1">
-            Internal
+            {account.label}
           </span>
         </Link>
         <button
@@ -138,7 +163,7 @@ export default function InternalLayout({ children }: { children: React.ReactNode
         <div className="lg:hidden bg-white border-b border-[#E2D7C3] p-4 space-y-2 z-40 shadow-xl">
           {navigation.map((item) => {
             const Icon = item.icon;
-            const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href);
+            const isActive = item.exact ? pathname === item.match : pathname.startsWith(item.match);
             return (
               <Link
                 key={item.name}
@@ -158,46 +183,36 @@ export default function InternalLayout({ children }: { children: React.ReactNode
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top Bar Navigation */}
         <header className="bg-white/80 backdrop-blur-md border-b border-[#E2D7C3] px-4 sm:px-8 py-3.5 sticky top-0 z-30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div>
-              <p className="text-[11px] text-[#5B6B7A]">Halo,</p>
-              <h2 className="text-base font-semibold text-[#1F2A37]">
-                Tim Akuntansi Manajemen & Mutu
+              <p className="text-[11px] text-[#5B6B7A]">
+                {account.namaUser} · NYBPC 2027
+              </p>
+              <h2 className="text-sm sm:text-base font-semibold text-[#1F2A37]">
+                {account.jabatan}
               </h2>
             </div>
-            <span className="text-[10px] font-mono text-[#2F5D3A] bg-[#2F5D3A]/10 px-2.5 py-0.5 rounded-full font-semibold hidden sm:inline-block">
-              Simulasi Pilot · H1 2027
+            <span className="text-[10px] font-mono text-[#2F5D3A] bg-[#2F5D3A]/10 px-2.5 py-0.5 rounded-full font-semibold hidden xl:inline-block">
+              {account.fokus}
             </span>
           </div>
 
           <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
             <div className="inline-flex p-1 rounded-full bg-neutral-100 border border-neutral-200 text-xs">
-              <button
-                onClick={() => setPeriode("h1")}
-                className={`px-3 py-1 rounded-full font-medium transition-all ${
-                  periode === "h1" ? "bg-white text-[#1F2A37] shadow-sm font-semibold" : "text-[#5B6B7A]"
-                }`}
-              >
-                H1 2027
-              </button>
-              <button
-                onClick={() => setPeriode("q2")}
-                className={`px-3 py-1 rounded-full font-medium transition-all ${
-                  periode === "q2" ? "bg-white text-[#1F2A37] shadow-sm font-semibold" : "text-[#5B6B7A]"
-                }`}
-              >
-                Q2 2027
-              </button>
-              <button
-                onClick={() => setPeriode("juni")}
-                className={`px-3 py-1 rounded-full font-medium transition-all ${
-                  periode === "juni" ? "bg-white text-[#1F2A37] shadow-sm font-semibold" : "text-[#5B6B7A]"
-                }`}
-              >
-                Bulan Juni
-              </button>
+              {(["manajemen", "auditor"] as AkunInternal[]).map((key) => (
+                <button
+                  key={key}
+                  onClick={() => router.push(INTERNAL_ACCOUNTS[key].defaultHref)}
+                  className={`px-3 py-1 rounded-full font-medium transition-all ${
+                    activeAkun === key
+                      ? "bg-white text-[#1F2A37] shadow-sm font-semibold"
+                      : "text-[#5B6B7A] hover:text-[#1F2A37]"
+                  }`}
+                >
+                  {INTERNAL_ACCOUNTS[key].label}
+                </button>
+              ))}
             </div>
 
             <button className="p-2 text-[#5B6B7A] hover:text-[#1F2A37] bg-white rounded-full border border-neutral-200 shadow-sm relative">
@@ -205,17 +220,24 @@ export default function InternalLayout({ children }: { children: React.ReactNode
               <span className="w-2 h-2 rounded-full bg-[#D98238] absolute top-1 right-1" />
             </button>
 
-            <div className="w-8 h-8 rounded-full bg-[#2F5D3A] text-white flex items-center justify-center font-bold text-xs shadow-sm">
-              OA
+            <div className="w-8 h-8 rounded-full bg-[#1F2A37] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+              {account.inisial}
             </div>
           </div>
         </header>
 
-        {/* Content Body */}
         <main className="flex-1 p-6 sm:p-8 lg:p-10 space-y-8 max-w-7xl">
           {children}
         </main>
       </div>
     </div>
+  );
+}
+
+export default function InternalLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#FAF6EF] p-8 text-xs text-[#5B6B7A]">Memuat Panel Akuntansi...</div>}>
+      <InternalLayoutInner>{children}</InternalLayoutInner>
+    </Suspense>
   );
 }

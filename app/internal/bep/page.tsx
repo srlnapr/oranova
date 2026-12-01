@@ -8,12 +8,13 @@ export default function InternalBepPage() {
   const [sellingPrice, setSellingPrice] = useState<number>(450);
   const [variableCost, setVariableCost] = useState<number>(84);
   const [fixedCost, setFixedCost] = useState<number>(20240500);
+  const [pendapatanSampingan, setPendapatanSampingan] = useState<number>(9);
   const [currentVolume, setCurrentVolume] = useState<number>(45000);
 
-  const bep = hitungBep(sellingPrice, variableCost, fixedCost);
+  const bep = hitungBep(sellingPrice, variableCost, fixedCost, pendapatanSampingan);
 
-  // Profit calculation
-  const totalRevenue = currentVolume * sellingPrice;
+  // Profit calculation termasuk pendapatan sampingan ampas kompos
+  const totalRevenue = currentVolume * (sellingPrice + pendapatanSampingan);
   const totalVarCost = currentVolume * variableCost;
   const totalCost = fixedCost + totalVarCost;
   const netProfit = totalRevenue - totalCost;
@@ -123,6 +124,32 @@ export default function InternalBepPage() {
           onChange={(e) => setCurrentVolume(Number(e.target.value))}
           className="w-full accent-[#2F5D3A] cursor-pointer h-2 bg-neutral-200 rounded-lg"
         />
+
+        {/* Input Opsional: Pendapatan Sampingan Ampas Kompos */}
+        <div className="p-4 rounded-2xl bg-[#FAF6EF] border border-[#E2D7C3] space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#1F2A37]">
+              Pendapatan Sampingan per Kantong (Penjualan Ampas Kompos):
+            </span>
+            <span className="font-mono font-bold text-[#2F5D3A]">
+              +Rp {pendapatanSampingan} / pcs (Menurunkan BEP ke {bep.bepUnitPerBulan.toLocaleString("id-ID")} pcs)
+            </span>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="30"
+            step="1"
+            value={pendapatanSampingan}
+            onChange={(e) => setPendapatanSampingan(Number(e.target.value))}
+            className="w-full accent-[#D98238] cursor-pointer h-2 bg-white rounded-lg"
+          />
+          <div className="flex justify-between text-[10px] text-[#5B6B7A] font-mono">
+            <span>Rp 0 (Tanpa Ampas: BEP 55.302 pcs)</span>
+            <span>Rp 9/pcs (140 kg × Rp 800/kg per batch)</span>
+            <span>Rp 30/pcs</span>
+          </div>
+        </div>
 
         {/* Real-time P&L Statement */}
         <div className={`p-6 rounded-2xl border transition-all ${

@@ -1,4 +1,4 @@
-import { KANTONG, EF, ENERGI, FORMULASI, KADAR_AIR, HARGA, BIAYA_TETAP_BULANAN } from "./constants";
+import { KANTONG, EF, ENERGI, HARGA, BIAYA_TETAP_BULANAN } from "./constants";
 
 /**
  * Hitung dampak emisi per kantong Oranova (Skenario B: pengering heat pump)
@@ -56,7 +56,7 @@ export function hitungAbcBatch(volumeBulananKantong = 45_000) {
   const kulitInputKg = 500;
   const outputTeoretis = 12_780; // kantong
 
-  // 1. Pengumpulan & sortasi (beli ke UMKM)
+  // 1. Pengumpulan & sortasi (beli ke pemasok)
   const biayaSortasi = kulitInputKg * HARGA.kulitPerKg; // Rp 250.000
 
   // 2. Pengeringan & penepungan (326.9 kg air * 0.242 kWh/kg = 79.1 kWh)
@@ -94,7 +94,7 @@ export function hitungAbcBatch(volumeBulananKantong = 45_000) {
     },
     {
       no: 2,
-      nama: "Pengeringan Heat Pump",
+      nama: "Pengeringan Heat Pump & Ekstraksi Pektin-Selulosa",
       costDriver: "kWh listrik pengering",
       konsumsiDriver: "79,1 kWh",
       tarifDriver: "Rp 1.115 / kWh",
@@ -154,14 +154,14 @@ export function hitungAbcBatch(volumeBulananKantong = 45_000) {
 
 /**
  * Hitung BEP (Break-Even Point)
- * Mendukung pemanggilan fleksibel hitungBep(hargaJual, biayaTetap, biayaVariabel) atau hitungBep(hargaJual, biayaVariabel, biayaTetap)
+ * Mendukung pendapatan sampingan per kantong (misal penjualan ampas sisa ekstraksi untuk kompos)
  */
 export function hitungBep(
   hargaJual = HARGA.jualPerKantong,
   arg2: number = BIAYA_TETAP_BULANAN,
-  arg3: number = 84.44
+  arg3: number = 84.44,
+  pendapatanSampinganPerUnit = 0
 ) {
-  // Jika arg2 lebih kecil dari 1000, kemungkinan arg2 adalah biayaVariabel
   let biayaTetap = BIAYA_TETAP_BULANAN;
   let biayaVariabel = 84.44;
 
@@ -173,7 +173,7 @@ export function hitungBep(
     biayaVariabel = arg3;
   }
 
-  const marginKontribusi = hargaJual - biayaVariabel;
+  const marginKontribusi = hargaJual + pendapatanSampinganPerUnit - biayaVariabel;
   const bepUnit = Math.ceil(biayaTetap / Math.max(marginKontribusi, 1));
   const bepRupiah = bepUnit * hargaJual;
 
@@ -181,6 +181,7 @@ export function hitungBep(
     hargaJual,
     biayaTetap,
     biayaVariabel,
+    pendapatanSampinganPerUnit,
     marginKontribusi,
     bepUnit,
     // Convenience aliases

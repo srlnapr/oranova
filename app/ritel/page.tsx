@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { 
   ShoppingBag, 
   Trash2, 
@@ -23,7 +24,9 @@ import { PILOT_STATS, RECORD_BINTANG } from "@/lib/constants";
 import { PESANAN_LIST } from "@/lib/data/pesanan";
 import { formatNumber, formatRupiah } from "@/lib/utils";
 
-export default function RitelRingkasanPage() {
+function RitelRingkasanContent() {
+  const searchParams = useSearchParams();
+  const peran = searchParams.get("peran") || "keberlanjutan";
   const [selectedOrder, setSelectedOrder] = useState("ORD-2027-0142");
 
   // Monthly emissions data (Jan–Jun 2027)
@@ -41,94 +44,236 @@ export default function RitelRingkasanPage() {
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       
-      {/* 4 Kartu KPI Atas */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        
-        {/* KPI 1: CO2e Bersih Dihindari (Disorot) */}
-        <div className="bg-white rounded-3xl p-6 border-2 border-[#D98238]/40 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-[#5B6B7A]">Emisi Bersih Dihindari</span>
-            <div className="w-8 h-8 rounded-xl bg-[#D98238]/10 text-[#D98238] flex items-center justify-center">
-              <CloudSun className="w-4 h-4" />
+      {/* 4 Kartu KPI Atas — Berbeda sesuai akun persona */}
+      {peran === "pengadaan" ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="bg-white rounded-3xl p-6 border-2 border-[#D98238]/40 shadow-sm flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Total Unit Dipesan</span>
+              <div className="w-8 h-8 rounded-xl bg-[#D98238]/10 text-[#D98238] flex items-center justify-center">
+                <ShoppingBag className="w-4 h-4" />
+              </div>
             </div>
-          </div>
-          <div>
-            <p className="text-3xl font-display font-bold text-[#D98238] tabular-nums">
-              5.945 <span className="text-sm font-sans font-normal text-[#5B6B7A]">kg CO2e</span>
-            </p>
-            <p className="text-xs text-[#2F5D3A] font-semibold mt-1 flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5" /> +100% vs periode awal pilot
-            </p>
-          </div>
-          <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-            Kombinasi Scope 3 Kategori 1 & metana TPA
-          </p>
-        </div>
-
-        {/* KPI 2: Kantong Diterima */}
-        <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-[#5B6B7A]">Kantong Diterima</span>
-            <div className="w-8 h-8 rounded-xl bg-neutral-100 text-[#1F2A37] flex items-center justify-center">
-              <ShoppingBag className="w-4 h-4" />
+            <div>
+              <p className="text-3xl font-bold text-[#D98238] tabular-nums">
+                180.000 <span className="text-sm font-normal text-[#5B6B7A]">pcs</span>
+              </p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">15 Delivery Order selesai</p>
             </div>
-          </div>
-          <div>
-            <p className="text-3xl font-display font-bold text-[#1F2A37] tabular-nums">
-              180.000 <span className="text-sm font-sans font-normal text-[#5B6B7A]">pcs</span>
-            </p>
-            <p className="text-xs text-[#2F5D3A] font-semibold mt-1">
-              5 cabang aktif terlayani
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Stok terpenuhi 100% tepat waktu
             </p>
           </div>
-          <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-            Total pesanan: 15 Delivery Order (DO)
-          </p>
-        </div>
 
-        {/* KPI 3: Plastik Kresek Tergantikan */}
-        <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-[#5B6B7A]">Kresek Fosil Tergantikan</span>
-            <div className="w-8 h-8 rounded-xl bg-neutral-100 text-[#1F2A37] flex items-center justify-center">
-              <ShieldAlert className="w-4 h-4" />
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Tier Harga Kontrak Aktif</span>
+              <div className="w-8 h-8 rounded-xl bg-neutral-100 text-[#1F2A37] flex items-center justify-center">
+                <TrendingUp className="w-4 h-4" />
+              </div>
             </div>
-          </div>
-          <div>
-            <p className="text-3xl font-display font-bold text-[#1F2A37] tabular-nums">
-              1.462 <span className="text-sm font-sans font-normal text-[#5B6B7A]">kg</span>
-            </p>
-            <p className="text-xs text-[#2F5D3A] font-semibold mt-1">
-              HDPE 8,12g/lembar tereliminasi
-            </p>
-          </div>
-          <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-            Menghindari polusi mikroplastik
-          </p>
-        </div>
-
-        {/* KPI 4: Kulit Jeruk Dialihkan */}
-        <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-[#5B6B7A]">Kulit Jeruk dari TPA</span>
-            <div className="w-8 h-8 rounded-xl bg-[#F0C9A3]/30 text-[#9A4F14] flex items-center justify-center">
-              <Trash2 className="w-4 h-4" />
+            <div>
+              <p className="text-3xl font-bold text-[#1F2A37] tabular-nums">
+                Rp 420 <span className="text-sm font-normal text-[#5B6B7A]">/ pcs</span>
+              </p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Tier 2 Regional (50rb–200rb pcs)</p>
             </div>
-          </div>
-          <div>
-            <p className="text-3xl font-display font-bold text-[#D98238] tabular-nums">
-              7.042 <span className="text-sm font-sans font-normal text-[#5B6B7A]">kg</span>
-            </p>
-            <p className="text-xs text-[#2F5D3A] font-semibold mt-1">
-              Dari 18 UMKM mitra Banyumas
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Hemat 6,7% vs harga standar Rp 450
             </p>
           </div>
-          <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-            Insentif tersalurkan: Rp 3.521.000
-          </p>
-        </div>
 
-      </div>
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Co-Branding Logo Kedelai</span>
+              <div className="w-8 h-8 rounded-xl bg-neutral-100 text-[#1F2A37] flex items-center justify-center">
+                <Store className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-[#1F2A37] tabular-nums">
+                3 <span className="text-sm font-normal text-[#5B6B7A]">Gerai</span>
+              </p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Sudirman, Karangwangkal, Sokaraja</p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Jasa cetak tinta kedelai +Rp 25/pcs
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Pengiriman Berikutnya</span>
+              <div className="w-8 h-8 rounded-xl bg-[#F0C9A3]/30 text-[#9A4F14] flex items-center justify-center">
+                <Truck className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-[#D98238] tabular-nums">12 Juli 2027</p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">MartKita Sokaraja (9.000 pcs)</p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Armada logistik Oranova terjadwal
+            </p>
+          </div>
+        </div>
+      ) : peran === "keuangan" ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="bg-white rounded-3xl p-6 border-2 border-[#2F5D3A]/40 shadow-sm flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Total Nilai Pengadaan H1</span>
+              <div className="w-8 h-8 rounded-xl bg-[#2F5D3A]/10 text-[#2F5D3A] flex items-center justify-center">
+                <FileSpreadsheet className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-[#1F2A37] tabular-nums">
+                Rp 75,6 <span className="text-sm font-normal text-[#5B6B7A]">juta</span>
+              </p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">180.000 pcs @ Tier 2 (Rp 420)</p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Termasuk paket langganan Analitik PSPK 2
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Efisiensi Kontrak Berjenjang</span>
+              <div className="w-8 h-8 rounded-xl bg-[#D98238]/10 text-[#D98238] flex items-center justify-center">
+                <TrendingUp className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-[#D98238] tabular-nums">
+                Rp 5,4 <span className="text-sm font-normal text-[#5B6B7A]">juta</span>
+              </p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Penghematan diskon volume 6,7%</p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Proyeksi Tier 3 (&gt;200k): Rp 390/pcs
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Status Kepatuhan PSPK 1 &amp; 2</span>
+              <div className="w-8 h-8 rounded-xl bg-neutral-100 text-[#2F5D3A] flex items-center justify-center">
+                <CheckCircle2 className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-[#2F5D3A] tabular-nums">100% Siap Audit</p>
+              <p className="text-xs text-[#5B6B7A] mt-1">Scope 3 Cat 1: 2.556 kg CO₂e</p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Terpisah dari 5.945 kg emisi dihindari
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Dokumen Audit Tersedia</span>
+              <div className="w-8 h-8 rounded-xl bg-neutral-100 text-[#1F2A37] flex items-center justify-center">
+                <FileText className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-[#1F2A37] tabular-nums">15 <span className="text-sm font-normal text-[#5B6B7A]">DO</span></p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">CSV &amp; Sertifikat Dampak lengkap</p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Siap lampiran Laporan Tahunan 2027
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* KPI 1: CO2e Bersih Dihindari (Disorot) */}
+          <div className="bg-white rounded-3xl p-6 border-2 border-[#D98238]/40 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Emisi Dihindari (Info Tambahan)</span>
+              <div className="w-8 h-8 rounded-xl bg-[#D98238]/10 text-[#D98238] flex items-center justify-center">
+                <CloudSun className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-3xl font-display font-bold text-[#D98238] tabular-nums">
+                5.945 <span className="text-sm font-sans font-normal text-[#5B6B7A]">kg CO2e</span>
+              </p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1 flex items-center gap-1">
+                <TrendingUp className="w-3.5 h-3.5" /> Jejak Scope 3 Cat 1: 2.556 kg
+              </p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Dilaporkan terpisah sesuai GHG Protocol
+            </p>
+          </div>
+
+          {/* KPI 2: Kantong Diterima */}
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Kantong Diterima</span>
+              <div className="w-8 h-8 rounded-xl bg-neutral-100 text-[#1F2A37] flex items-center justify-center">
+                <ShoppingBag className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-3xl font-display font-bold text-[#1F2A37] tabular-nums">
+                180.000 <span className="text-sm font-sans font-normal text-[#5B6B7A]">pcs</span>
+              </p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">
+                5 cabang aktif terlayani
+              </p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Total pesanan: 15 Delivery Order (DO)
+            </p>
+          </div>
+
+          {/* KPI 3: Plastik Kresek Tergantikan */}
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Kresek Fosil Tergantikan</span>
+              <div className="w-8 h-8 rounded-xl bg-neutral-100 text-[#1F2A37] flex items-center justify-center">
+                <ShieldAlert className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-3xl font-display font-bold text-[#1F2A37] tabular-nums">
+                1.462 <span className="text-sm font-sans font-normal text-[#5B6B7A]">kg</span>
+              </p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">
+                HDPE 8,12g/lembar tereliminasi
+              </p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              Menghindari polusi mikroplastik
+            </p>
+          </div>
+
+          {/* KPI 4: Kulit Jeruk Dialihkan */}
+          <div className="bg-white rounded-3xl p-6 border border-[#E2D7C3] shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#5B6B7A]">Kulit Jeruk dari TPA</span>
+              <div className="w-8 h-8 rounded-xl bg-[#F0C9A3]/30 text-[#9A4F14] flex items-center justify-center">
+                <Trash2 className="w-4 h-4" />
+              </div>
+            </div>
+            <div>
+              <p className="text-3xl font-display font-bold text-[#D98238] tabular-nums">
+                7.042 <span className="text-sm font-sans font-normal text-[#5B6B7A]">kg</span>
+              </p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">
+                Dari 18 pemasok mitra Banyumas
+              </p>
+            </div>
+            <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
+              UMKM, Industri Buah &amp; Bank Sampah
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Grid Tengah: Alur Pesanan Terbaru (Kiri) & Target Reduksi (Kanan) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -469,5 +614,13 @@ export default function RitelRingkasanPage() {
       </div>
 
     </div>
+  );
+}
+
+export default function RitelRingkasanPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-xs text-[#5B6B7A]">Memuat Dashboard Ritel...</div>}>
+      <RitelRingkasanContent />
+    </Suspense>
   );
 }

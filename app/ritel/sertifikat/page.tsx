@@ -23,10 +23,10 @@ export default function SertifikatPage() {
             Verifikasi & Klaim ESG
           </span>
           <h1 className="text-2xl lg:text-3xl font-medium text-slate-800 tracking-tight mt-1">
-            Sertifikat Digital Dampak Emisi
+            Sertifikat Dampak Oranova
           </h1>
           <p className="text-sm text-slate-500 mt-0.5">
-            Bukti digital audit emisi terhindar per transaksi untuk pelaporan keberlanjutan & PSPK 2.
+            Sertifikat dampak berisi data jejak Scope 3 Kategori 1 dan emisi yang dihindari (dilaporkan terpisah), siap audit PSPK 1 &amp; PSPK 2.
           </p>
         </div>
 
@@ -103,13 +103,13 @@ export default function SertifikatPage() {
                 </div>
                 <div className="mt-4">
                   <span className="text-[10px] uppercase tracking-widest text-emerald-800 font-semibold bg-emerald-100/80 px-2.5 py-0.5 rounded-full">
-                    Sertifikat Digital No. CERT-{selectedOrder.id}
+                    Sertifikat Dampak Oranova · CERT-{selectedOrder.id}
                   </span>
                   <h3 className="text-2xl font-serif font-bold text-slate-900 mt-1">
-                    Sertifikat Verifikasi Pengurangan Emisi
+                    Sertifikat Dampak Oranova (Scope 3 &amp; Emisi Dihindari)
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Diterbitkan berdasarkan metodologi GHG Protocol Corporate Standard & IAI PSPK 2.
+                    Memisahkan Jejak Scope 3 Kategori 1 dari Informasi Tambahan Emisi Dihindari sesuai panduan WBCSD &amp; GHG Protocol.
                   </p>
                 </div>
               </div>
@@ -143,18 +143,31 @@ export default function SertifikatPage() {
               </div>
             </div>
 
-            {/* Impact Highlights */}
+            {/* Impact Highlights: Memisahkan Scope 3 Kategori 1 & Emisi Dihindari */}
             <div className="relative py-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 rounded-xl bg-sky-50/70 border border-sky-200/60">
+                <div className="text-[10px] uppercase tracking-wider text-sky-800 font-semibold">
+                  1. Jejak Scope 3 Kategori 1
+                </div>
+                <div className="text-2xl font-bold text-sky-900 mt-1">
+                  {dampak.co2eProduksiSendiri.toFixed(2)}
+                  <span className="text-xs font-normal text-sky-700 ml-1">kg CO₂e</span>
+                </div>
+                <p className="text-[10px] text-slate-500 mt-1">
+                  Emisi inventaris kantong dibeli (vs HDPE: {dampak.emisiProduksiHdpeKg.toFixed(2)} kg CO₂e)
+                </p>
+              </div>
+
               <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/60">
                 <div className="text-[10px] uppercase tracking-wider text-emerald-800 font-semibold">
-                  Net Emisi Terhindar
+                  2. Emisi Dihindari (Info Tambahan)
                 </div>
                 <div className="text-2xl font-bold text-emerald-900 mt-1">
                   {dampak.netEmisiTerhindarKg.toFixed(2)}
                   <span className="text-xs font-normal text-emerald-700 ml-1">kg CO₂e</span>
                 </div>
                 <p className="text-[10px] text-slate-500 mt-1">
-                  Revisi substitusi HDPE murni & metana TPA tertahan
+                  Metana TPA + plastik fosil dihindari (tidak dikurangkan dari Scope 3)
                 </p>
               </div>
 
@@ -167,20 +180,7 @@ export default function SertifikatPage() {
                   <span className="text-xs font-normal text-amber-700 ml-1">kg</span>
                 </div>
                 <p className="text-[10px] text-slate-500 mt-1">
-                  Dipasok langsung dari UMKM lokal Banyumas
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-sky-50/70 border border-sky-200/60">
-                <div className="text-[10px] uppercase tracking-wider text-sky-800 font-semibold">
-                  Substitusi Plastik Konvensional
-                </div>
-                <div className="text-2xl font-bold text-sky-900 mt-1">
-                  {dampak.kantongHdpeDigantikanKg.toFixed(1)}
-                  <span className="text-xs font-normal text-sky-700 ml-1">kg HDPE</span>
-                </div>
-                <p className="text-[10px] text-slate-500 mt-1">
-                  Setara {selectedOrder.jumlahPcs.toLocaleString("id-ID")} kantong plastik belanja
+                  Dari pemasok UMKM, industri buah, &amp; bank sampah
                 </p>
               </div>
             </div>
