@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
@@ -245,7 +245,9 @@ function PemasokDashboardContent() {
                     <td className="py-3 px-3 font-mono font-semibold text-[#2F5D3A]">{dep.id}</td>
                     <td className="py-3 px-3 font-medium">{dep.umkmNama}</td>
                     <td className="py-3 px-3 text-[#5B6B7A]">{dep.tanggal}</td>
-                    <td className="py-3 px-3 text-right font-mono font-bold">{dep.beratKg} kg</td>
+                    <td className="py-3 px-3 text-right font-mono font-bold">
+                      {Number.isInteger(dep.beratKg) ? formatNumber(dep.beratKg, 0) : formatNumber(dep.beratKg, 1)} kg
+                    </td>
                     <td className="py-3 px-3 text-right font-mono font-semibold text-[#2F5D3A]">
                       +Rp{dep.nilaiRupiah.toLocaleString("id-ID")}
                     </td>

@@ -16,7 +16,7 @@ export function TraceSection() {
 
   const batch = BATCH_LIST.find((b) => b.id === "BCH-2027-011") || BATCH_LIST[0];
   const pemasokSetoran = SETORAN_LIST.filter((s) => s.batchId === batch.id);
-  const pesanan = PESANAN_LIST[0];
+  const pesanan = PESANAN_LIST.find((p) => p.batchIds.includes(batch.id)) || PESANAN_LIST[0];
   const dampakOrder = hitungDampakKantong(pesanan.unit);
   const abcJuni = hitungAbcBatch(45_000);
 

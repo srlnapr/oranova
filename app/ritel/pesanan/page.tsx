@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -36,7 +36,7 @@ export function PesananListPage() {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-[#1F2A37]">Riwayat Pesanan &amp; Kontrak B2B Ritel</h1>
             <span className="text-[11px] font-mono font-semibold bg-[#2F5D3A]/10 text-[#2F5D3A] px-2.5 py-0.5 rounded-full">
-              Klien Tier 2 (Regional · 180rb pcs)
+              Klien Tier 2 (Regional · kontrak jaringan 50rb+/bulan)
             </span>
           </div>
           <p className="text-xs text-[#5B6B7A] mt-0.5">
@@ -61,7 +61,7 @@ export function PesananListPage() {
               <Tag className="w-4 h-4 text-[#D98238]" /> Harga Berjenjang Kontrak B2B
             </h2>
             <span className="text-[10px] font-mono text-[#2F5D3A] bg-[#2F5D3A]/10 px-2 py-0.5 rounded-full font-semibold">
-              Volume Akumulatif
+              Volume per Bulan
             </span>
           </div>
           <div className="space-y-2.5">
@@ -225,8 +225,8 @@ export function PesananListPage() {
                   <td className="py-4 px-4 font-medium text-[#1F2A37]">{p.cabangNama}</td>
                   <td className="py-4 px-4 font-mono tabular-nums font-semibold">{formatNumber(p.unit)}</td>
                   <td className="py-4 px-4 font-mono">{formatRupiah(p.totalNilai)}</td>
-                  <td className="py-4 px-4 font-mono">{p.hdpeTergantikanKg} kg</td>
-                  <td className="py-4 px-4 font-mono text-[#2F5D3A] font-bold">{p.co2eDihindariKg} kg</td>
+                  <td className="py-4 px-4 font-mono">{formatNumber(p.hdpeTergantikanKg, 1)} kg</td>
+                  <td className="py-4 px-4 font-mono text-[#2F5D3A] font-bold">{formatNumber(p.co2eDihindariKg)} kg</td>
                   <td className="py-4 px-4 font-mono text-[#D98238]">
                     {p.batchIds.map((b) => (
                       <Link key={b} href={`/lacak/${b}`} className="hover:underline mr-1 block">

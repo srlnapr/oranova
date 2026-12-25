@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
@@ -95,12 +95,12 @@ function RitelRingkasanContent() {
             </div>
             <div>
               <p className="text-3xl font-bold text-[#1F2A37] tabular-nums">
-                Rp420 <span className="text-sm font-normal text-[#5B6B7A]">/ pcs</span>
+                Rp450 <span className="text-sm font-normal text-[#5B6B7A]">/ pcs</span>
               </p>
-              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Tier 2 Regional (50rb–200rb pcs)</p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Tier 2 Regional (50rb–200rb pcs/bln)</p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-              Hemat 6,7% vs harga standar Rp450
+              Hemat 6,3% vs harga awal Rp480
             </p>
           </div>
 
@@ -118,7 +118,7 @@ function RitelRingkasanContent() {
               <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Sudirman, Karangwangkal, Sokaraja</p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-              Jasa cetak tinta kedelai +Rp25/pcs
+              Jasa cetak tinta kedelai +Rp15/pcs
             </p>
           </div>
 
@@ -149,9 +149,9 @@ function RitelRingkasanContent() {
             </div>
             <div>
               <p className="text-3xl font-bold text-[#1F2A37] tabular-nums">
-                Rp75,6 <span className="text-sm font-normal text-[#5B6B7A]">juta</span>
+                Rp81,0 <span className="text-sm font-normal text-[#5B6B7A]">juta</span>
               </p>
-              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">180.000 pcs @ Tier 2 (Rp420)</p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">180.000 pcs @ Tier 2 (Rp450)</p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
               Termasuk paket langganan Analitik PSPK 2
@@ -169,10 +169,10 @@ function RitelRingkasanContent() {
               <p className="text-3xl font-bold text-[#D98238] tabular-nums">
                 Rp5,4 <span className="text-sm font-normal text-[#5B6B7A]">juta</span>
               </p>
-              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Penghematan diskon volume 6,7%</p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Penghematan diskon volume 6,3%</p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-              Proyeksi Tier 3 (&gt;200k): Rp390/pcs
+              Proyeksi Tier 3 (&gt;200k): Rp420/pcs
             </p>
           </div>
 

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -71,10 +71,10 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
 
       {/* 3-Level Interactive Trace Tree */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
+
         {/* Left Column: Visual Tree Structure (8 cols) */}
         <div className="lg:col-span-8 space-y-6">
-          
+
           {/* Level 1: Pesanan Klien Ritel */}
           <div className="glass-card p-6 border-l-4 border-l-[#2F5D3A] relative">
             <div className="flex items-center justify-between pb-3 border-b border-white/60 mb-4">
@@ -106,7 +106,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
               <div className="bg-white/60 p-3 rounded-2xl border border-white/70">
                 <span className="text-[#5B6B7A] block text-[11px]">HDPE Tergantikan</span>
                 <span className="font-semibold text-sm text-[#1F2A37] tabular-nums">
-                  {relatedOrder.hdpeTergantikanKg} kg
+                  {formatNumber(relatedOrder.hdpeTergantikanKg, 1)} kg
                 </span>
               </div>
               <div className="bg-[#2F5D3A]/10 p-3 rounded-2xl border border-[#2F5D3A]/15">
@@ -211,11 +211,10 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                   <button
                     key={s.id}
                     onClick={() => setSelectedSetoran(s)}
-                    className={`text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between ${
-                      isSelected
+                    className={`text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between ${isSelected
                         ? "bg-white border-[#2F5D3A] shadow-md ring-1 ring-[#2F5D3A]"
                         : "bg-white/60 hover:bg-white/90 border-white/80"
-                    }`}
+                      }`}
                   >
                     <div>
                       <div className="flex items-center gap-2">
@@ -229,7 +228,9 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-mono font-bold text-[#1F2A37] block">{s.beratKg} kg</span>
+                      <span className="text-xs font-mono font-bold text-[#1F2A37] block">
+                        {Number.isInteger(s.beratKg) ? formatNumber(s.beratKg, 0) : formatNumber(s.beratKg, 1)} kg
+                      </span>
                       <span className="text-[10px] text-[#2F5D3A] font-semibold">{formatRupiah(s.insentifRp)}</span>
                     </div>
                   </button>
@@ -242,7 +243,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
 
         {/* Right Column: Node Details & Certificate Stamp (4 cols) */}
         <div className="lg:col-span-4 space-y-6">
-          
+
           {/* Selected Setoran Details Card */}
           {selectedSetoran && (
             <div className="glass-card p-6 space-y-4">
@@ -261,7 +262,9 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-white/60 p-2.5 rounded-xl border border-white/70">
                     <span className="text-[#5B6B7A] block text-[10px]">Berat Ditimbang</span>
-                    <span className="font-bold text-[#1F2A37] font-mono">{selectedSetoran.beratKg} kg</span>
+                    <span className="font-bold text-[#1F2A37] font-mono">
+                      {Number.isInteger(selectedSetoran.beratKg) ? formatNumber(selectedSetoran.beratKg, 0) : formatNumber(selectedSetoran.beratKg, 1)} kg
+                    </span>
                   </div>
                   <div className="bg-white/60 p-2.5 rounded-xl border border-white/70">
                     <span className="text-[#5B6B7A] block text-[10px]">Insentif Diterima</span>

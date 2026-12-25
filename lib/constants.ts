@@ -31,7 +31,7 @@ export const HARGA = {
   listrikPerKwh: PRODUKSI_BATCH.tarifListrikPerKwh,
   kulitPerKg: 500, // Tarif seragam Rp500/kg untuk seluruh pemasok
   jualPerKantong: 450, // Harga jual B2B standar
-  cetakLogoPerKantong: 25, // Jasa cetak logo tinta kedelai
+  cetakLogoPerKantong: 15, // Jasa cetak logo tinta kedelai
   ampasKomposPerKg: 800, // Opsional simulasi kompos
 };
 
@@ -117,25 +117,25 @@ export const TIER_HARGA_B2B = [
     tier: "Tier 1 (Starter)",
     minUnit: 0,
     maxUnit: 49_999,
-    rentang: "< 50.000 kantong",
-    hargaPerUnit: 450,
-    diskon: "Harga Standar",
+    rentang: "< 50.000 kantong/bln",
+    hargaPerUnit: 480,
+    diskon: "Harga Awal",
   },
   {
     tier: "Tier 2 (Regional)",
     minUnit: 50_000,
     maxUnit: 200_000,
-    rentang: "50.000 – 200.000 kantong",
-    hargaPerUnit: 420,
-    diskon: "Hemat 6,7%",
+    rentang: "50.000 – 200.000 kantong/bln",
+    hargaPerUnit: 450,
+    diskon: "Hemat 6,3%",
   },
   {
     tier: "Tier 3 (Nasional)",
     minUnit: 200_001,
     maxUnit: Infinity,
-    rentang: "> 200.000 kantong",
-    hargaPerUnit: 390,
-    diskon: "Hemat 13,3%",
+    rentang: "> 200.000 kantong/bln",
+    hargaPerUnit: 420,
+    diskon: "Hemat 12,5%",
   },
 ];
 

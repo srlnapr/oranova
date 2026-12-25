@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Search, ExternalLink } from "lucide-react";
 import { setoranUmkm } from "@/lib/data/setoran";
 import { JenisPemasok } from "@/lib/data/umkm";
+import { formatNumber } from "@/lib/utils";
 
 function RiwayatContent() {
   const searchParams = useSearchParams();
@@ -64,7 +65,7 @@ function RiwayatContent() {
         </div>
         <div className="bg-white rounded-3xl p-5 border border-[#E2D7C3] shadow-sm">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5B6B7A]">Total Bobot Timbang</span>
-          <div className="text-2xl font-light text-[#1F2A37] font-mono mt-1">{totalKg.toFixed(1)} kg</div>
+          <div className="text-2xl font-light text-[#1F2A37] font-mono mt-1">{formatNumber(totalKg, 1)} kg</div>
         </div>
         <div className="bg-white rounded-3xl p-5 border border-[#E2D7C3] shadow-sm">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5B6B7A]">Jumlah Transaksi</span>
@@ -121,7 +122,9 @@ function RiwayatContent() {
                     {(dep.jenisPemasok || "umkm").replace("_", " ")}
                   </td>
                   <td className="py-3 px-3 text-[#5B6B7A]">{dep.tanggal}</td>
-                  <td className="py-3 px-3 text-right font-mono font-bold">{dep.beratKg} kg</td>
+                  <td className="py-3 px-3 text-right font-mono font-bold">
+                    {Number.isInteger(dep.beratKg) ? formatNumber(dep.beratKg, 0) : formatNumber(dep.beratKg, 1)} kg
+                  </td>
                   <td className="py-3 px-3 text-right font-mono font-bold text-[#2F5D3A]">
                     +Rp{dep.nilaiRupiah.toLocaleString("id-ID")}
                   </td>
