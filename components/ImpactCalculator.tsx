@@ -133,28 +133,28 @@ export function ImpactCalculator() {
             </div>
 
             <div className="bg-white/75 p-5 rounded-2xl border border-white shadow-sm space-y-1">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F2A65A] flex items-center gap-1">
-                <Leaf className="w-3.5 h-3.5" /> Kulit Jeruk Diselamatkan dari TPA
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#5B6B7A]">
+                Jejak Produk Scope 3 Cat 1
               </div>
               <div className="text-3xl font-light text-[#1F2A37] font-mono tabular-nums">
-                {formatNumber(Math.round(dampak.kulitBasahKg))}
-                <span className="text-xs font-sans text-[#5B6B7A] ml-1">kg</span>
+                {formatNumber(Math.round(dampak.jejakScope3Kategori1Kg))}
+                <span className="text-xs font-sans text-[#5B6B7A] ml-1">kg CO₂e</span>
               </div>
               <p className="text-[11px] text-[#5B6B7A]">
-                Dipasok dari UMKM, industri olahan buah & bank sampah
+                Listrik proses + asumsi bahan pendukung (23,18 g/kantong)
               </p>
             </div>
 
             <div className="bg-[#2F5D3A] text-white p-5 rounded-2xl shadow-md space-y-1">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-white/80 flex items-center gap-1">
-                <CloudSun className="w-3.5 h-3.5 text-[#F2A65A]" /> Emisi Bersih Dihindari
+                <CloudSun className="w-3.5 h-3.5 text-[#F2A65A]" /> Emisi Dihindari (Terpisah)
               </div>
               <div className="text-3xl font-light text-[#F2A65A] font-mono tabular-nums">
                 {formatNumber(Math.round(dampak.netCo2eDihindari))}
                 <span className="text-xs font-sans text-white/80 ml-1">kg CO₂e</span>
               </div>
               <p className="text-[11px] text-white/75">
-                Metana TPA + plastik fosil dikurangi beban pengeringan
+                Metana TPA (GWP 27,0) + HDPE digantikan, dikurangi jejak produk (9,19 g/kantong)
               </p>
             </div>
           </div>

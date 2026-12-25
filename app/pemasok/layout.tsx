@@ -43,7 +43,7 @@ const PEMASOK_ACCOUNTS: Record<JenisPemasok, {
     label: "Industri Olahan Buah",
     inisial: "SB",
     emoji: "🏭",
-    saldo: 639000,
+    saldo: 710000,
     lokasi: "Kawasan Industri Sokaraja",
   },
   bank_sampah: {
@@ -117,7 +117,7 @@ function PemasokLayoutInner({ children }: { children: React.ReactNode }) {
                 <Wallet className="w-3.5 h-3.5 text-[#2F5D3A]" /> Saldo Waktu Nyata
               </span>
               <span className="text-[10px] bg-[#2F5D3A]/10 text-[#2F5D3A] font-bold px-1.5 py-0.5 rounded">
-                Live
+                Data simulasi
               </span>
             </div>
             <div className="text-lg font-bold text-[#1F2A37] font-mono">

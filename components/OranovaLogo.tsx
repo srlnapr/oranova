@@ -61,8 +61,8 @@ export function OranovaLogo({
       size === "sm"
         ? "h-9 w-[128px]"
         : size === "lg"
-        ? "h-14 w-[200px]"
-        : "h-11 w-[156px]";
+          ? "h-14 w-[200px]"
+          : "h-11 w-[156px]";
 
     return (
       <div className={`inline-flex items-center shrink-0 ${sizeClass} ${className}`}>

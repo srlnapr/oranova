@@ -6,32 +6,32 @@ export function ComparisonTable() {
   const rows = [
     {
       kriteria: "Bahan Baku",
-      singkong: "Pati singkong/jagung (bersaing pangan)",
-      oranova: "100% limbah kulit jeruk pascakonsumsi",
+      singkong: "Pati tanaman pangan (bersaing pangan)",
+      oranova: "Bahan utama dari limbah kulit jeruk, dengan matriks pendukung yang dapat terurai",
       oranovaHighlight: true,
     },
     {
       kriteria: "Struktur Biaya",
       singkong: "Tinggi & fluktuatif mengikuti komoditas pangan",
-      oranova: "Biaya variabel rendah (Rp 84/kantong) via ABC",
+      oranova: "Biaya variabel Rp120,2/kantong via perhitungan ABC",
       oranovaHighlight: true,
     },
     {
       kriteria: "Karakteristik Fisik",
-      singkong: "Lemah air, aroma tapioka biasa",
-      oranova: "Kuat 2–5 kg, antimikroba alami D-limonene",
+      singkong: "Rentan lembap untuk beban belanja basah",
+      oranova: "Target daya angkut 2–5 kg berbasis pektin & selulosa",
       oranovaHighlight: true,
     },
     {
       kriteria: "Dampak Sirkular",
       singkong: "Hanya mengganti plastik fosil",
-      oranova: "Ganti plastik + cegah emisi metana TPA 0,81 kg/kg",
+      oranova: "Ganti plastik + cegah emisi metana TPA 0,4017 kg/kg kulit",
       oranovaHighlight: true,
     },
     {
       kriteria: "Nilai Tambah Akuntansi",
       singkong: "Klaim generik tanpa rantai audit",
-      oranova: "Sertifikat terhubung ID batch siap lapor PSPK 2",
+      oranova: "Sertifikat terhubung ID batch untuk mendukung pelaporan PSPK 2",
       oranovaHighlight: true,
     },
   ];
@@ -47,7 +47,7 @@ export function ComparisonTable() {
             <span>Komparasi Solusi</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-normal text-[#1F2A37] tracking-tight">
-            Kenapa bukan <span className="font-semibold text-[#2F5D3A]">bioplastik singkong</span> biasa?
+            Kenapa bukan <span className="font-semibold text-[#2F5D3A]">bioplastik berbasis pangan</span> biasa?
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#5B6B7A]">
             Perbandingan objektif antara alternatif konvensional dengan inovasi limbah sitrus Oranova.
@@ -64,7 +64,7 @@ export function ComparisonTable() {
                     Kriteria Evaluasi
                   </th>
                   <th className="py-5 px-6 font-semibold text-sm text-[#5B6B7A] w-3/8">
-                    Bioplastik Singkong Komersial
+                    Bioplastik Pangan Komersial
                   </th>
                   <th className="py-5 px-6 font-semibold text-base text-[#2F5D3A] w-3/8 bg-[#8FB58A]/15 border-l border-white/60">
                     Oranova (Kulit Jeruk) ✨

@@ -5,17 +5,17 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatRupiah(amount: number): string {
+export function formatNumber(num: number, decimals = 0): string {
   return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(num);
 }
 
-export function formatNumber(amount: number, fractionDigits = 0): string {
-  return new Intl.NumberFormat("id-ID", {
-    maximumFractionDigits: fractionDigits,
-    minimumFractionDigits: fractionDigits,
-  }).format(amount);
+export function formatRupiah(amount: number, decimals = 0): string {
+  const formatted = new Intl.NumberFormat("id-ID", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(Math.round(amount * Math.pow(10, decimals)) / Math.pow(10, decimals));
+  return `Rp${formatted}`;
 }

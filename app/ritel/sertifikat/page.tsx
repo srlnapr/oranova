@@ -8,7 +8,7 @@ import { Award, Download, Printer, QrCode, ExternalLink, Calendar, CheckCircle2,
 
 export default function SertifikatPage() {
   const [selectedOrder, setSelectedOrder] = useState(pesananMartKita[0]);
-  const dampak = hitungDampakKantong(selectedOrder.jumlahPcs, "skenarioB_heatPump");
+  const dampak = hitungDampakKantong(selectedOrder.jumlahPcs);
 
   const handlePrint = () => {
     window.print();
@@ -26,7 +26,7 @@ export default function SertifikatPage() {
             Sertifikat Dampak Oranova
           </h1>
           <p className="text-sm text-slate-500 mt-0.5">
-            Sertifikat dampak berisi data jejak Scope 3 Kategori 1 dan emisi yang dihindari (dilaporkan terpisah), siap audit PSPK 1 &amp; PSPK 2.
+            Sertifikat dampak berisi data jejak Scope 3 Kategori 1 dan emisi yang dihindari (dilaporkan terpisah), dirancang untuk mendukung audit PSPK 1 &amp; PSPK 2. (Data simulasi)
           </p>
         </div>
 
@@ -45,11 +45,11 @@ export default function SertifikatPage() {
         {/* Left: Selector */}
         <div className="lg:col-span-4 space-y-4">
           <h2 className="text-sm font-semibold text-slate-700 uppercase tracking-wider">
-            Pilih Pesanan Terverifikasi
+            Pilih Pesanan (Data Simulasi)
           </h2>
           <div className="space-y-2.5">
             {pesananMartKita.map((ord) => {
-              const d = hitungDampakKantong(ord.jumlahPcs, "skenarioB_heatPump");
+              const d = hitungDampakKantong(ord.jumlahPcs);
               const isSelected = ord.id === selectedOrder.id;
               return (
                 <button
@@ -189,10 +189,10 @@ export default function SertifikatPage() {
             <div className="relative p-4 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600 space-y-1">
               <div className="font-semibold text-slate-800 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-700" />
-                Catatan Metodologi & Kepatuhan IAI PSPK 2:
+                Catatan Metodologi & Kepatuhan IAI PSPK 2 (Simulasi):
               </div>
               <p>
-                Perhitungan menggunakan koefisien IPCC AR6 (GWP-100 CH₄ = 29,8) dan database emisi EA UK 2011. Nilai net terhindar telah dikurangi beban pengeringan mesin Heat Pump Dehydrator (0,150 kWh/kg kulit kering). Data ketertelusuran terikat permanen pada rantai pasok UMKM terverifikasi.
+                Perhitungan menggunakan koefisien IPCC 2006 (GWP biogenik CH₄ = 27,0; faktor TPA 0,4017), listrik pengeringan 220 kWh/batch + ekstrusi 73,8 kWh/batch, serta asumsi faktor bahan pendukung 2,0 kg CO₂e/kg sampai tersedia LCA penuh. Jejak Scope 3 Kategori 1 (23,18 g/kantong) dan emisi dihindari (9,19 g/kantong) dilaporkan terpisah; emisi penjemputan &amp; akhir masa pakai belum dihitung.
               </p>
             </div>
 

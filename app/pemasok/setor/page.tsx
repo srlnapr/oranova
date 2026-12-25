@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Scale, Camera, CheckCircle2, Sparkles, ShieldCheck, ArrowRight, FileText, Users, Wallet } from "lucide-react";
 import { JenisPemasok } from "@/lib/data/umkm";
+import { EF, HARGA, PRODUKSI_BATCH } from "@/lib/constants";
 
 function SetorFormContent() {
   const searchParams = useSearchParams();
@@ -16,19 +17,19 @@ function SetorFormContent() {
   const [nomorSuratJalan, setNomorSuratJalan] = useState<string>("SJ-SBN-2027-088");
   const [jenisJeruk, setJenisJeruk] = useState<string>("Jeruk Peras Siem (Banyumas)");
   const [submitted, setSubmitted] = useState<boolean>(false);
-  const [saldoSaatIni, setSaldoSaatIni] = useState<number>(initialJenis === "industri" ? 639000 : initialJenis === "bank_sampah" ? 162500 : 75000);
+  const [saldoSaatIni, setSaldoSaatIni] = useState<number>(initialJenis === "industri" ? 710000 : initialJenis === "bank_sampah" ? 162500 : 75000);
 
-  const tarifPerKg = jenis === "industri" ? 450 : 500;
+  const tarifPerKg = HARGA.kulitPerKg;
   const estimasiInsentif = beratKg * tarifPerKg;
   const insentifPerNasabah = jenis === "bank_sampah" && jumlahNasabah > 0 ? Math.round(estimasiInsentif / jumlahNasabah) : 0;
-  const estimasiKantong = Math.round(beratKg * 25.56);
-  const estimasiCo2eTerhindar = (beratKg * 0.81).toFixed(1);
+  const estimasiKantong = Math.round(beratKg * (PRODUKSI_BATCH.outputTeoretis / PRODUKSI_BATCH.kulitBasahKg));
+  const estimasiCo2eTerhindar = (beratKg * EF.metanaTpaBiogenik).toFixed(1);
 
   const handleJenisChange = (newJenis: JenisPemasok) => {
     setJenis(newJenis);
     if (newJenis === "industri") {
       setBeratKg(350);
-      setSaldoSaatIni(639000);
+      setSaldoSaatIni(710000);
     } else if (newJenis === "bank_sampah") {
       setBeratKg(65);
       setSaldoSaatIni(162500);
@@ -51,7 +52,7 @@ function SetorFormContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs uppercase tracking-widest font-semibold text-[#2F5D3A] bg-[#2F5D3A]/10 px-3 py-1 rounded-full font-mono">
-            Pencatatan Insentif Waktu Nyata
+            Pencatatan Insentif Waktu Nyata · Data Simulasi
           </span>
           <h1 className="text-2xl lg:text-3xl font-semibold text-[#1F2A37] tracking-tight mt-1">
             Catat Setoran Limbah Kulit Jeruk

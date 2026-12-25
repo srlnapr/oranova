@@ -5,29 +5,29 @@ import { SparkleIcon } from "./DecorativeHills";
 export function ValueProposition() {
   const values = [
     {
-      title: "100% Limbah, Nol Rebutan Pangan",
-      desc: "Bahan baku kami murni kulit jeruk pascakonsumsi dari kedai minuman, pedagang es, industri olahan buah, dan bank sampah. Kulit yang biasanya berakhir di TPA dan membusuk menjadi gas metana kini diolah jadi kantong. Tanpa tepung singkong atau pati jagung yang bisa memicu inflasi bahan pokok pangan.",
-      subStat: "± 39 g kulit jeruk diselamatkan dari TPA per kantong",
-      badge: "Sirkularitas Murni",
+      title: "Limbah Kulit Jeruk, Nol Rebutan Pangan",
+      desc: "Bahan utama dari limbah kulit jeruk, dengan matriks pendukung yang dapat terurai. Limbah diperoleh dari kedai minuman, pedagang es, industri olahan buah, dan bank sampah agar tidak membusuk menjadi gas metana di TPA.",
+      subStat: "± 39,1 g kulit jeruk diselamatkan dari TPA per kantong",
+      badge: "Sirkularitas Hulu",
       icon: Citrus,
       color: "bg-[#F2A65A]/15 text-[#F2A65A]",
     },
     {
       title: "Harga Masuk Akal untuk Ritel",
-      desc: "Bahan baku limbah bernilai rendah membuat biaya variabel kami sangat kompetitif (Rp 84/kantong). Struktur HPP kami hitung transparan per aktivitas (ABC), bukan ditebak, dengan harga berjenjang untuk skala kontrak nasional.",
+      desc: "Bahan baku limbah bernilai rendah membuat biaya variabel kami tetap kompetitif (Rp120,2/kantong). Struktur HPP kami hitung transparan per aktivitas (ABC), bukan ditebak, dengan harga berjenjang untuk skala kontrak nasional.",
       badge: "HPP ABC Terukur",
       icon: DollarSign,
       color: "bg-[#2F5D3A]/10 text-[#2F5D3A]",
     },
     {
-      title: "Kuat, Antimikroba, Wangi Sitrus Alami",
-      desc: "Kandungan pektin dan selulosa alami memberikan daya tahan beban 2–5 kg, sedangkan ekstrak alami D-limonene memberikan sifat antibakteri alami yang higienis untuk produk belanja segar.",
-      badge: "Higienitas Segar",
+      title: "Kuat dengan Target Daya Angkut 2–5 kg",
+      desc: "Kandungan pektin dan selulosa dari kulit jeruk dirancang untuk mencapai target daya angkut 2–5 kg untuk kebutuhan belanja harian di jaringan ritel modern.",
+      badge: "Target Kekuatan",
       icon: Sparkles,
       color: "bg-[#F2A65A]/15 text-[#F2A65A]",
     },
     {
-      title: "Data Siap Audit di Setiap Pesanan",
+      title: "Data Mendukung Audit di Setiap Pesanan",
       desc: "Bukan sertifikat klaim sepihak. Setiap lembar pesanan dilengkapi sertifikat dampak berisi data jejak Scope 3 Kategori 1 dan emisi metana TPA yang dihindari (dilaporkan terpisah), merujuk langsung ke batch produksi dan setoran pemasok.",
       badge: "Kepatuhan PSPK 2",
       icon: ShieldCheck,

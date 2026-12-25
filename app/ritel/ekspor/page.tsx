@@ -10,10 +10,10 @@ export default function EksporPage() {
 
   // Aggregate stats
   const totalPcs = pesananMartKita.reduce((acc, p) => acc + p.jumlahPcs, 0);
-  const totalDampak = hitungDampakKantong(totalPcs, "skenarioB_heatPump");
+  const totalDampak = hitungDampakKantong(totalPcs);
 
   const exportRows = pesananMartKita.map((p) => {
-    const d = hitungDampakKantong(p.jumlahPcs, "skenarioB_heatPump");
+    const d = hitungDampakKantong(p.jumlahPcs);
     return {
       orderId: p.id,
       tanggal: p.tanggal,
@@ -156,7 +156,7 @@ export default function EksporPage() {
           Kesesuaian Standar Pelaporan Iklim IAI PSPK 2
         </div>
         <p className="text-xs text-slate-600 leading-relaxed">
-          Tabel di bawah ini memuat matriks audit emisi Scope 3 per transaksi. Data ini dapat langsung dipetakan ke dalam Lampiran Laporan Keberlanjutan Tahunan PT MartKita Retail Indonesia. Setiap baris didukung oleh log batch ketertelusuran yang dapat diuji silang (cross-audited) ke setoran bahan baku UMKM.
+          Tabel di bawah ini memuat matriks emisi Scope 3 Kategori 1 dan emisi dihindari (dilaporkan terpisah) per transaksi sebagai data simulasi. Data ini dapat dipetakan ke dalam Lampiran Laporan Keberlanjutan Tahunan PT MartKita Retail Indonesia dan ditelusuri silang ke setoran pemasok bahan baku.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 border-t border-slate-200/60 text-xs">
           <div>
@@ -164,12 +164,12 @@ export default function EksporPage() {
             <span className="font-semibold text-slate-800">{totalPcs.toLocaleString("id-ID")} Kantong</span>
           </div>
           <div>
-            <span className="text-slate-400 block text-[11px]">Net Emisi Terhindar:</span>
-            <span className="font-semibold text-emerald-700">-{totalDampak.netEmisiTerhindarKg.toFixed(1)} kg CO₂e</span>
+            <span className="text-slate-400 block text-[11px]">Jejak Scope 3 Kat. 1:</span>
+            <span className="font-semibold text-sky-700">{totalDampak.jejakScope3Kategori1Kg.toFixed(1)} kg CO₂e</span>
           </div>
           <div>
-            <span className="text-slate-400 block text-[11px]">HDPE Fossil Digantikan:</span>
-            <span className="font-semibold text-slate-800">{totalDampak.kantongHdpeDigantikanKg.toFixed(1)} kg</span>
+            <span className="text-slate-400 block text-[11px]">Emisi Dihindari (Terpisah):</span>
+            <span className="font-semibold text-emerald-700">-{totalDampak.netEmisiTerhindarKg.toFixed(1)} kg CO₂e</span>
           </div>
           <div>
             <span className="text-slate-400 block text-[11px]">Limbah Jeruk Tervalorisasi:</span>
@@ -183,7 +183,7 @@ export default function EksporPage() {
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-2">
             <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
-            Matriks Transaksi Terverifikasi (Januari – Juni 2027)
+            Matriks Transaksi (Data Simulasi · Jan – Jun 2027)
           </h2>
           <span className="text-xs text-slate-400">Total {exportRows.length} entri pesanan</span>
         </div>

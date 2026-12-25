@@ -8,7 +8,7 @@ export function ProblemSection() {
       step: "01",
       badge: "Regulasi Ritel",
       title: "Plastik Sekali Pakai Makin Dibatasi",
-      body: "Ritel modern diwajibkan beralih dari kantong kresek berbasis fosil. Namun, alternatif bioplastik singkong atau jagung yang ada di pasaran saat ini mahal dan bersaing langsung dengan rantai pasok bahan pangan.",
+      body: "Ritel modern didorong beralih dari kantong kresek berbasis fosil. Namun, alternatif bioplastik berbasis tanaman pangan yang ada di pasaran saat ini mahal dan bersaing langsung dengan rantai pasok bahan pangan.",
       accentColor: "text-[#F2A65A]",
       tag: "Biaya Tinggi & Etika Pangan",
     },

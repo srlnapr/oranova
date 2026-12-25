@@ -188,7 +188,7 @@ export default function MasukPage() {
                 Oranova Ledger: Panel Akuntansi
               </h3>
               <p className="text-xs font-semibold text-[#F2A65A] mt-0.5 mb-3">
-                Panel Internal &amp; Verifikasi Juri
+                Panel Internal &amp; Verifikasi (Data Simulasi)
               </p>
               <p className="text-xs text-[#5B6B7A] leading-relaxed mb-5">
                 Pilih peran pengawasan internal untuk melihat Ledger, HPP ABC, BEP, dan ECA:
@@ -201,7 +201,7 @@ export default function MasukPage() {
                 >
                   <div>
                     <div className="font-semibold text-[#1F2A37] group-hover:text-[#2F5D3A]">Tim Manajemen &amp; Akuntansi</div>
-                    <div className="text-[10px] text-[#5B6B7A]">Kalkulator HPP ABC, BEP &amp; Pendapatan Ampas</div>
+                    <div className="text-[10px] text-[#5B6B7A]">Kalkulator HPP ABC, BEP &amp; Proyeksi 5 Tahun</div>
                   </div>
                   <ArrowRight className="w-3.5 h-3.5 text-[#5B6B7A] group-hover:translate-x-0.5 transition-transform" />
                 </Link>
@@ -211,7 +211,7 @@ export default function MasukPage() {
                   className="flex items-center justify-between p-3 rounded-2xl bg-white/80 hover:bg-white border border-white/90 text-xs transition-all group shadow-sm"
                 >
                   <div>
-                    <div className="font-semibold text-[#1F2A37] group-hover:text-[#2F5D3A]">Auditor &amp; Juri IAI</div>
+                    <div className="font-semibold text-[#1F2A37] group-hover:text-[#2F5D3A]">Auditor</div>
                     <div className="text-[10px] text-[#5B6B7A]">Audit Ledger 3 Tingkat &amp; Akuntansi ECA</div>
                   </div>
                   <ArrowRight className="w-3.5 h-3.5 text-[#5B6B7A] group-hover:translate-x-0.5 transition-transform" />

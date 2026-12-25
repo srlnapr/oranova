@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Download, QrCode, FileText, CheckCircle2, TrendingUp, Building2, Factory } from "lucide-react";
 import { PESANAN_LIST } from "@/lib/data/pesanan";
 import { BATCH_LIST } from "@/lib/data/batch";
+import { hitungDampakKantong, hitungAbcBatch } from "@/lib/calc";
 import { formatNumber, formatRupiah } from "@/lib/utils";
 
 interface DetailPesananProps {
@@ -18,12 +19,12 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
   const orderId = resolvedParams.id;
   const order = PESANAN_LIST.find((p) => p.id === orderId) || PESANAN_LIST[0];
 
-  // Calculation breakdown for this order
-  // Basis: 25.000 kantong (skenario B)
-  const co2ePlastik = Math.round(order.unit * 0.0156);
-  const co2eMetana = Math.round(order.unit * 0.0317);
-  const co2eProduksi = Math.round(order.unit * 0.0142);
-  const co2eBersih = co2ePlastik + co2eMetana - co2eProduksi;
+  const dampak = hitungDampakKantong(order.unit);
+  const co2ePlastik = Math.round(dampak.co2eHdpeDihindari);
+  const co2eMetana = Math.round(dampak.co2eMetanaTpaDihindari);
+  const co2eProduksi = Math.round(dampak.jejakScope3Kategori1Kg);
+  const co2eBersih = Math.round(dampak.netCo2eDihindari);
+  const hpp45k = Math.round(hitungAbcBatch(45_000).hppPenuhPerKantong);
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
@@ -77,7 +78,7 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
             <span className="text-lg font-bold text-[#1F2A37] tabular-nums font-mono mt-1 block">
               {formatNumber(order.unit)} pcs
             </span>
-            <span className="text-[10px] text-[#5B6B7A]">Bioplastik 16,5g</span>
+            <span className="text-[10px] text-[#5B6B7A]">Bioplastik 7,16 g · Simulasi</span>
           </div>
 
           <div className="bg-[#FAF6EF] p-4 rounded-2xl border border-[#E2D7C3]/60">
@@ -93,7 +94,7 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
             <span className="text-lg font-bold text-[#D98238] tabular-nums font-mono mt-1 block">
               {order.kulitJerukDialihkanKg} kg
             </span>
-            <span className="text-[10px] text-[#5B6B7A]">6 UMKM pemasok</span>
+            <span className="text-[10px] text-[#5B6B7A]">6 pemasok · Data simulasi</span>
           </div>
 
           <div className="bg-[#2F5D3A]/10 p-4 rounded-2xl border border-[#2F5D3A]/20">
@@ -110,10 +111,10 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2D7C3] shadow-sm space-y-6">
         <div>
           <h3 className="text-base font-bold text-[#1F2A37]">
-            Rincian 3 Komponen Emisi Karbon (Net Avoided CO2e)
+            Rincian 3 Komponen Emisi Karbon (Data Simulasi)
           </h3>
           <p className="text-xs text-[#5B6B7A] mt-0.5">
-            Dihitung menggunakan rumus IPCC AR6 dan dilaporkan terpisah dari inventaris Scope 1–3
+            Dihitung menggunakan IPCC 2006 (GWP biogenik 27,0); Jejak Scope 3 Kat. 1 ({co2eProduksi} kg) &amp; emisi dihindari ({co2eBersih} kg) dilaporkan terpisah
           </p>
         </div>
 
@@ -126,7 +127,7 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
               <span className="text-xs font-mono font-bold text-[#2F5D3A]">+{co2ePlastik} kg</span>
             </div>
             <p className="text-[11px] text-[#5B6B7A] leading-relaxed">
-              Massa plastik fosil 203 kg × (EF resin 1,612 + ekstrusi film grid PLN).
+              Massa plastik fosil {formatNumber(Math.round(dampak.kresekKg))} kg (basis 8,12 g/kantong) × faktor 2,05 kg CO2e/kg.
             </p>
           </div>
 
@@ -137,18 +138,18 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
               <span className="text-xs font-mono font-bold text-[#2F5D3A]">+{co2eMetana} kg</span>
             </div>
             <p className="text-[11px] text-[#5B6B7A] leading-relaxed">
-              978 kg kulit basah teralihkan × EF metana anaerobik 0,81 kg CO2e/kg kulit.
+              {formatNumber(Math.round(dampak.kulitBasahKg))} kg kulit basah teralihkan × faktor biogenik 0,4017 kg CO2e/kg kulit (GWP 27,0).
             </p>
           </div>
 
           {/* Komponen 3 */}
           <div className="p-5 rounded-2xl bg-[#FAF6EF] border border-[#E2D7C3]/70 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#1F2A37]">3. Emisi Produksi Sendiri</span>
+              <span className="text-xs font-semibold text-[#1F2A37]">3. Jejak Scope 3 Kat. 1</span>
               <span className="text-xs font-mono font-bold text-[#B3402E]">−{co2eProduksi} kg</span>
             </div>
             <p className="text-[11px] text-[#5B6B7A] leading-relaxed">
-              Konsumsi listrik heat pump dryer (79,1 kWh) + ekstrusi Oranova + aditif gliserol/gula.
+              Listrik pengeringan 220 kWh + ekstrusi 73,8 kWh/batch + bahan pendukung gliserol &amp; matriks (asumsi 2,0 kg CO2e/kg).
             </p>
           </div>
 
@@ -174,7 +175,7 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
                 </div>
                 <div>
                   <p className="font-mono font-bold text-[#1F2A37]">{bId}</p>
-                  <p className="text-[11px] text-[#5B6B7A]">500 kg kulit input · 12.780 output teoretis · HPP Rp 534</p>
+                  <p className="text-[11px] text-[#5B6B7A]">500 kg kulit input · 12.780 teoretis (12.500 aktual) · HPP penuh {formatRupiah(hpp45k)}</p>
                 </div>
               </div>
               <Link

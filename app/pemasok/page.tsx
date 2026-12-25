@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import { setoranUmkm } from "@/lib/data/setoran";
 import { JenisPemasok } from "@/lib/data/umkm";
+import { EF, HARGA, PRODUKSI_BATCH } from "@/lib/constants";
+import { formatNumber, formatRupiah } from "@/lib/utils";
 
 function PemasokDashboardContent() {
   const searchParams = useSearchParams();
@@ -53,8 +55,8 @@ function PemasokDashboardContent() {
       nama: "PT Sari Buah Nusantara",
       label: "Industri Olahan Buah",
       beratTotal: 1420,
-      saldo: 639000,
-      tarif: 450,
+      saldo: 710000,
+      tarif: HARGA.kulitPerKg,
       jadwal: "Rutin Mingguan (Setiap Senin 08:00)",
       infoTambahan: "Volume besar (ratusan kg) · Dilengkapi surat jalan pabrik",
       targetKg: 2000,
@@ -77,7 +79,8 @@ function PemasokDashboardContent() {
     (s) => (s.jenisPemasok || "umkm") === jenisPemasok
   );
   const displayDeposits = filteredDeposits.length > 0 ? filteredDeposits : setoranUmkm.slice(0, 4);
-  const totalKantong = Math.round(activeProfile.beratTotal * 25.56);
+  const totalKantong = Math.round(activeProfile.beratTotal * (PRODUKSI_BATCH.outputTeoretis / PRODUKSI_BATCH.kulitBasahKg));
+  const metanaDihindariKg = activeProfile.beratTotal * EF.metanaTpaBiogenik;
   const pct = Math.min(100, Math.round((activeProfile.beratTotal / activeProfile.targetKg) * 100));
 
   return (
@@ -86,7 +89,7 @@ function PemasokDashboardContent() {
       <div className="bg-white rounded-3xl p-4 sm:p-5 border border-[#E2D7C3] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-wider text-[#2F5D3A] font-semibold">
-            Simulasi Jenis Pemasok ({activeProfile.id})
+            Data Simulasi · Jenis Pemasok ({activeProfile.id})
           </span>
           <h1 className="text-lg font-semibold text-[#1F2A37]">
             {activeProfile.nama} — <span className="text-[#D98238]">{activeProfile.label}</span>
@@ -97,25 +100,22 @@ function PemasokDashboardContent() {
         <div className="inline-flex flex-wrap p-1 rounded-2xl bg-[#FAF6EF] border border-[#E2D7C3] gap-1 text-xs">
           <button
             onClick={() => setJenisPemasok("umkm")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all ${
-              jenisPemasok === "umkm" ? "bg-[#2F5D3A] text-white shadow-sm" : "text-[#5B6B7A] hover:text-[#1F2A37]"
-            }`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all ${jenisPemasok === "umkm" ? "bg-[#2F5D3A] text-white shadow-sm" : "text-[#5B6B7A] hover:text-[#1F2A37]"
+              }`}
           >
             <Store className="w-3.5 h-3.5" /> UMKM
           </button>
           <button
             onClick={() => setJenisPemasok("industri")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all ${
-              jenisPemasok === "industri" ? "bg-[#2F5D3A] text-white shadow-sm" : "text-[#5B6B7A] hover:text-[#1F2A37]"
-            }`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all ${jenisPemasok === "industri" ? "bg-[#2F5D3A] text-white shadow-sm" : "text-[#5B6B7A] hover:text-[#1F2A37]"
+              }`}
           >
             <Factory className="w-3.5 h-3.5" /> Industri Buah
           </button>
           <button
             onClick={() => setJenisPemasok("bank_sampah")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all ${
-              jenisPemasok === "bank_sampah" ? "bg-[#2F5D3A] text-white shadow-sm" : "text-[#5B6B7A] hover:text-[#1F2A37]"
-            }`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all ${jenisPemasok === "bank_sampah" ? "bg-[#2F5D3A] text-white shadow-sm" : "text-[#5B6B7A] hover:text-[#1F2A37]"
+              }`}
           >
             <Recycle className="w-3.5 h-3.5" /> Bank Sampah
           </button>
@@ -141,7 +141,7 @@ function PemasokDashboardContent() {
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-[#FAF6EF] text-[11px] text-[#5B6B7A]">
-            Tarif resmi: Rp {activeProfile.tarif} / kg kulit segar
+            Tarif seragam: {formatRupiah(activeProfile.tarif)}/kg kulit segar
           </div>
         </div>
 
@@ -161,7 +161,7 @@ function PemasokDashboardContent() {
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-[#FAF6EF] text-[11px] text-[#5B6B7A]">
-            Mencegah ~{Math.round(activeProfile.beratTotal * 0.81)} kg CO₂e metana
+            Mencegah ~{formatNumber(metanaDihindariKg, 1)} kg CO2e metana (GWP 27,0)
           </div>
         </div>
 

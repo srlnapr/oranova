@@ -56,7 +56,7 @@ export function AudienceTabs() {
               }`}
             >
               <Scale className="w-4 h-4" />
-              <span>Auditor & Juri IAI</span>
+              <span>Auditor</span>
             </button>
           </div>
         </div>
@@ -69,7 +69,7 @@ export function AudienceTabs() {
                 Untuk Minimarket, Supermarket, dan Hipermarket Nasional & Regional
               </h3>
               <p className="text-base text-[#5B6B7A]">
-                Dirancang khusus bagi jaringan minimarket waralaba, supermarket, dan hipermarket yang wajib melapor PSPK 1 dan PSPK 2—melayani peran Pengadaan, Keberlanjutan, dan Keuangan.
+                Dirancang bagi jaringan minimarket waralaba, supermarket, dan hipermarket yang bersiap menerapkan PSPK 1 dan PSPK 2 (efektif 1 Januari 2027; cakupan entitas ditentukan regulator).
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3">
@@ -175,17 +175,17 @@ export function AudienceTabs() {
           <div className="glass-card p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <h3 className="text-2xl sm:text-3xl font-medium text-[#1F2A37]">
-                Untuk Auditor Keuangan, Juri IAI, & Investor
+                Untuk Auditor Keuangan &amp; Keberlanjutan
               </h3>
               <p className="text-base text-[#5B6B7A]">
-                Setiap angka punya rumus transparan, sumber literatur, dan jejak transaksi di Oranova Sustainability Accounting Ledger.
+                Setiap angka punya rumus transparan, sumber asumsi, dan jejak transaksi di Oranova Sustainability Accounting Ledger.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4">
                 {[
-                  "Metodologi LCA berbasis literatur bereputasi (Batóri 2019, IPCC 2006 AR6).",
-                  "Penetapan HPP berbasis Activity-Based Costing (ABC) termasuk ekstraksi pektin-selulosa.",
-                  "Simulasi Break-Even Point (BEP) & ECA termasuk pendapatan ampas kompos.",
+                  "Metodologi LCA dengan GWP-100 biogenik 27,0 dan batas sistem eksplisit.",
+                  "Penetapan HPP berbasis Activity-Based Costing (ABC) termasuk cadangan 10%.",
+                  "Simulasi Break-Even Point (BEP) & ECA dengan nilai terpisah.",
                   "Bebas klaim palsu: label data simulasi konsisten di seluruh aplikasi.",
                 ].map((b, i) => (
                   <div key={i} className="flex items-start gap-2.5 text-sm text-[#1F2A37]">

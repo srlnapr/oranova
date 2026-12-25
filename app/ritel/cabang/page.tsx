@@ -30,7 +30,7 @@ export default function CabangPage() {
   const branches: BranchStats[] = Object.keys(branchMap)
     .map((name) => {
       const data = branchMap[name];
-      const d = hitungDampakKantong(data.totalPcs, "skenarioB_heatPump");
+      const d = hitungDampakKantong(data.totalPcs);
       return {
         namaCabang: name,
         totalPcs: data.totalPcs,
@@ -51,7 +51,7 @@ export default function CabangPage() {
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs uppercase tracking-widest font-semibold text-emerald-800 bg-emerald-100/70 px-3 py-1 rounded-full">
-              Perbandingan Gerai MartKita Group
+              Perbandingan Gerai MartKita Group · Data Simulasi
             </span>
             <span className="text-[11px] font-mono font-semibold text-[#2F5D3A] bg-[#F2A65A]/20 border border-[#F2A65A]/40 px-2.5 py-0.5 rounded-full">
               ★ Paket Analitik

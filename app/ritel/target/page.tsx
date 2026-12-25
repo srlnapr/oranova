@@ -10,7 +10,7 @@ export default function TargetPage() {
 
   // Current actual
   const actualPcs = pesananMartKita.reduce((acc, p) => acc + p.jumlahPcs, 0);
-  const actualDampak = hitungDampakKantong(actualPcs, "skenarioB_heatPump");
+  const actualDampak = hitungDampakKantong(actualPcs);
 
   // Annual Target
   const targetHdpeKg = 3000; // 3.000 kg HDPE reduction target for 2027
@@ -19,7 +19,7 @@ export default function TargetPage() {
 
   // Simulation
   const totalSimulatedPcs = actualPcs + simulatedAdditionalBags;
-  const simulatedDampak = hitungDampakKantong(totalSimulatedPcs, "skenarioB_heatPump");
+  const simulatedDampak = hitungDampakKantong(totalSimulatedPcs);
   const simulatedHdpeReplacedKg = simulatedDampak.kantongHdpeDigantikanKg;
   const simulatedPercentage = Math.min(100, (simulatedHdpeReplacedKg / targetHdpeKg) * 100);
 
@@ -28,10 +28,10 @@ export default function TargetPage() {
       {/* Header */}
       <div>
         <span className="text-xs uppercase tracking-widest font-semibold text-emerald-800 bg-emerald-100/70 px-3 py-1 rounded-full">
-          KPI & Roadmap Keberlanjutan 2027
+          KPI & Roadmap Keberlanjutan 2027 · Data Simulasi
         </span>
         <h1 className="text-2xl lg:text-3xl font-medium text-slate-800 tracking-tight mt-1">
-          Pelacak Target Pengurangan Plastik Fosfil
+          Pelacak Target Pengurangan Plastik Fosil
         </h1>
         <p className="text-sm text-slate-500 mt-0.5">
           Monitoring progres target tahunan eliminasi 3.000 kg kantong HDPE fosil di 5 gerai MartKita Banyumas.
@@ -67,10 +67,10 @@ export default function TargetPage() {
             </div>
             <div className="h-10 w-px bg-slate-200" />
             <div>
-              <span className="text-[11px] text-slate-400 uppercase tracking-wider block">Status</span>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full mt-1">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                On Track
+              <span className="text-[11px] text-slate-400 uppercase tracking-wider block">Status Jalur</span>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full mt-1">
+                <AlertCircle className="w-3.5 h-3.5" />
+                1,3 poin di bawah jalur
               </span>
             </div>
           </div>

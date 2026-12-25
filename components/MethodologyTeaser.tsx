@@ -27,9 +27,9 @@ export function MethodologyTeaser() {
           {/* Large Formula Visual Card */}
           <div className="bg-white/60 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/80 mb-8 font-mono shadow-sm">
             <div className="text-xs uppercase tracking-wider text-[#5B6B7A] mb-3 font-sans font-semibold flex items-center justify-between">
-              <span>Formula Utama Net Avoided CO2e (Skenario B)</span>
+              <span>Formula Utama Emisi Dihindari &amp; Scope 3 (Terpisah)</span>
               <span className="text-[#2F5D3A] bg-[#8FB58A]/20 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold">
-                0,0330 kg CO2e / kantong
+                9,19 g dihindari · 23,18 g Scope 3
               </span>
             </div>
 
@@ -46,7 +46,7 @@ export function MethodologyTeaser() {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#F2A65A] mt-1 shrink-0" />
                 <div>
                   <strong className="text-[#1F2A37]">Plastik HDPE Tergantikan</strong>
-                  <p className="text-[#5B6B7A]">8,12g × 1,612 kg CO2e/kg (EA UK 2011)</p>
+                  <p className="text-[#5B6B7A]">8,12 g × 2,05 kg CO2e/kg = 16,6 g</p>
                 </div>
               </div>
 
@@ -54,15 +54,15 @@ export function MethodologyTeaser() {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#2F5D3A] mt-1 shrink-0" />
                 <div>
                   <strong className="text-[#1F2A37]">Metana TPA Dihindari</strong>
-                  <p className="text-[#5B6B7A]">39,1g kulit basah × 0,81 EF (IPCC 2006)</p>
+                  <p className="text-[#5B6B7A]">39,1 g kulit basah × 0,4017 (GWP biogenik 27,0)</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#8FB58A] mt-1 shrink-0" />
                 <div>
-                  <strong className="text-[#1F2A37]">Emisi Produksi Oranova</strong>
-                  <p className="text-[#5B6B7A]">Heat pump dryer + ekstrusi film (0,0142 kg)</p>
+                  <strong className="text-[#1F2A37]">Jejak Scope 3 Kat. 1</strong>
+                  <p className="text-[#5B6B7A]">220 + 73,8 kWh &amp; bahan pendukung (23,18 g)</p>
                 </div>
               </div>
             </div>
@@ -71,7 +71,7 @@ export function MethodologyTeaser() {
           {/* Action Link */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
             <p className="text-xs text-[#5B6B7A] text-center sm:text-left">
-              Diverifikasi menggunakan acuan standar IPCC AR6 WGI & SNI 7188-7:2022.
+              Mengacu pada IPCC 2006 (GWP biogenik 27,0) &amp; target uji SNI 7188-7:2022.
             </p>
             <Link
               href="/metodologi"

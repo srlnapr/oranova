@@ -4,27 +4,35 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Search, QrCode, ArrowRight, Factory, Store, ShoppingBag, ChevronRight } from "lucide-react";
 import { SparkleIcon } from "./DecorativeHills";
+import { BATCH_LIST } from "@/lib/data/batch";
+import { SETORAN_LIST } from "@/lib/data/setoran";
+import { PESANAN_LIST } from "@/lib/data/pesanan";
+import { hitungAbcBatch, hitungDampakKantong } from "@/lib/calc";
+import { formatNumber, formatRupiah } from "@/lib/utils";
 
 export function TraceSection() {
   const [searchId, setSearchId] = useState("BCH-2027-011");
   const [hasSearched, setHasSearched] = useState(true);
 
-  // Mock trace chain for BCH-2027-011
+  const batch = BATCH_LIST.find((b) => b.id === "BCH-2027-011") || BATCH_LIST[0];
+  const pemasokSetoran = SETORAN_LIST.filter((s) => s.batchId === batch.id);
+  const pesanan = PESANAN_LIST[0];
+  const dampakOrder = hitungDampakKantong(pesanan.unit);
+  const abcJuni = hitungAbcBatch(45_000);
+
   const traceData = {
-    batchId: "BCH-2027-011",
+    batchId: batch.id,
     tanggal: "18 Mei 2027",
-    beratKulit: "500 kg",
-    outputKantong: "12.780 kantong",
-    mitraUmkm: [
-      { nama: "Es Jeruk Bu Sari", setoranId: "STR-2027-0291", kg: "12,5 kg", status: "Dibayar" },
-      { nama: "Jus Segar Berkah", setoranId: "STR-2027-0292", kg: "18,0 kg", status: "Dibayar" },
-      { nama: "Warung Es Barokah", setoranId: "STR-2027-0293", kg: "14,5 kg", status: "Dibayar" },
-    ],
+    beratKulit: `${batch.kulitInputKg} kg`,
+    outputKantong: `${formatNumber(batch.outputLulusQc)} aktual (${formatNumber(batch.outputTeoretis)} teoretis)`,
+    hppPerKantong: formatRupiah(Math.round(abcJuni.hppPerKantong)),
+    mitraPemasok: pemasokSetoran,
     pesananTerkait: {
-      orderId: "ORD-2027-0142",
-      klien: "MartKita (Cabang Purwokerto Sudirman)",
-      volume: "25.000 kantong",
-      co2eDihindari: "826 kg CO2e",
+      orderId: pesanan.id,
+      klien: `${pesanan.klienNama} (${pesanan.cabangNama})`,
+      volume: `${formatNumber(pesanan.unit)} kantong`,
+      co2eDihindari: `${formatNumber(Math.round(dampakOrder.netCo2eDihindari))} kg CO₂e dihindari`,
+      jejakScope3: `${formatNumber(Math.round(dampakOrder.jejakScope3Kategori1Kg))} kg CO₂e jejak Scope 3`,
     },
   };
 
@@ -101,41 +109,41 @@ export function TraceSection() {
             <div className="flex items-center justify-between pb-4 border-b border-white/60 mb-6">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#2F5D3A]" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#2F5D3A]">
-                  Rantai Ketertelusuran Terverifikasi
+                <span className="text-xs font-semibold text-[#2F5D3A]">
+                  Rantai Ketertelusuran (Data Simulasi)
                 </span>
               </div>
               <span className="text-xs font-mono text-[#5B6B7A]">
-                Audit Hash: SHA-256 Valid
+                Catatan Simulasi Ledger
               </span>
             </div>
 
-            {/* 3 Steps Chain: UMKM -> Batch -> Ritel */}
+            {/* 3 Steps Chain: Pemasok -> Batch -> Ritel */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
 
-              {/* Node 1: UMKM Pemasok */}
+              {/* Node 1: Pemasok */}
               <div className="bg-white/70 backdrop-blur-md rounded-2xl p-5 border border-white/80 shadow-sm flex flex-col justify-between">
                 <div>
                   <div className="w-8 h-8 rounded-xl bg-[#F2A65A]/20 text-[#F2A65A] flex items-center justify-center mb-3">
                     <Store className="w-4 h-4" />
                   </div>
-                  <span className="text-[10px] font-mono font-semibold uppercase text-[#F2A65A] bg-[#F2A65A]/15 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-mono font-semibold text-[#F2A65A] bg-[#F2A65A]/15 px-2.5 py-0.5 rounded-full">
                     Sumber Bahan Baku
                   </span>
                   <h4 className="font-semibold text-base text-[#1F2A37] mt-2">
-                    6 UMKM Mitra Banyumas
+                    {traceData.mitraPemasok.length} Pemasok Banyumas
                   </h4>
-                  <div className="mt-3 space-y-2 text-xs">
-                    {traceData.mitraUmkm.map((u, i) => (
-                      <div key={i} className="flex justify-between items-center text-[#5B6B7A] bg-white/60 p-2 rounded-xl border border-white/70">
-                        <span className="font-medium text-[#1F2A37]">{u.nama}</span>
-                        <span className="font-mono">{u.kg}</span>
+                  <div className="mt-3 space-y-1.5 text-xs">
+                    {traceData.mitraPemasok.map((u, i) => (
+                      <div key={i} className="flex justify-between items-center text-[#5B6B7A] bg-white/60 px-2.5 py-1.5 rounded-xl border border-white/70">
+                        <span className="font-medium text-[#1F2A37] truncate pr-2">{u.umkmNama}</span>
+                        <span className="font-mono shrink-0">{formatNumber(u.beratKg, 1)} kg</span>
                       </div>
                     ))}
                   </div>
                 </div>
                 <p className="text-[11px] text-[#2F5D3A] font-semibold mt-4 pt-3 border-t border-white/60">
-                  ✓ 500 kg kulit tersortir
+                  ✓ 500 kg kulit tersortir (Rp500/kg)
                 </p>
               </div>
 
@@ -145,7 +153,7 @@ export function TraceSection() {
                   <div className="w-8 h-8 rounded-xl bg-[#2F5D3A]/15 text-[#2F5D3A] flex items-center justify-center mb-3">
                     <Factory className="w-4 h-4" />
                   </div>
-                  <span className="text-[10px] font-mono font-semibold uppercase text-[#2F5D3A] bg-[#2F5D3A]/10 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-mono font-semibold text-[#2F5D3A] bg-[#2F5D3A]/10 px-2.5 py-0.5 rounded-full">
                     Batch Produksi
                   </span>
                   <h4 className="font-semibold text-base text-[#1F2A37] mt-2">
@@ -153,13 +161,13 @@ export function TraceSection() {
                   </h4>
                   <div className="mt-3 space-y-1.5 text-xs text-[#5B6B7A]">
                     <p>Produksi: <strong className="text-[#1F2A37] font-semibold">{traceData.tanggal}</strong></p>
-                    <p>Metode: <strong className="text-[#1F2A37] font-semibold">Heat Pump + Blown Film</strong></p>
+                    <p>Metode: <strong className="text-[#1F2A37] font-semibold">Heat Pump (220 kWh) + Blown Film</strong></p>
                     <p>Output: <strong className="text-[#1F2A37] font-semibold">{traceData.outputKantong}</strong></p>
-                    <p>Status QC: <strong className="text-[#2F5D3A] font-semibold">Lolos Uji Tarik</strong></p>
+                    <p>Status QC: <strong className="text-[#2F5D3A] font-semibold">Simulasi: target uji (SNI 7188-7:2022)</strong></p>
                   </div>
                 </div>
                 <p className="text-[11px] text-[#2F5D3A] font-semibold mt-4 pt-3 border-t border-white/60">
-                  ✓ HPP ABC: Rp 534 / kantong
+                  ✓ HPP ABC (45rb pcs): {traceData.hppPerKantong} / kantong
                 </p>
               </div>
 
@@ -169,7 +177,7 @@ export function TraceSection() {
                   <div className="w-8 h-8 rounded-xl bg-[#2F5D3A]/15 text-[#2F5D3A] flex items-center justify-center mb-3">
                     <ShoppingBag className="w-4 h-4" />
                   </div>
-                  <span className="text-[10px] font-mono font-semibold uppercase text-[#2F5D3A] bg-[#2F5D3A]/10 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-mono font-semibold text-[#2F5D3A] bg-[#2F5D3A]/10 px-2.5 py-0.5 rounded-full">
                     Penerima Akhir
                   </span>
                   <h4 className="font-semibold text-base text-[#1F2A37] mt-2">
@@ -178,7 +186,8 @@ export function TraceSection() {
                   <div className="mt-3 space-y-1.5 text-xs text-[#5B6B7A]">
                     <p>ID Pesanan: <span className="font-mono font-bold text-[#1F2A37]">{traceData.pesananTerkait.orderId}</span></p>
                     <p>Volume: <strong className="text-[#1F2A37] font-semibold">{traceData.pesananTerkait.volume}</strong></p>
-                    <p>Dampak Iklim: <strong className="text-[#2F5D3A] font-semibold">{traceData.pesananTerkait.co2eDihindari}</strong></p>
+                    <p>Jejak Produk: <strong className="text-[#1F2A37] font-semibold">{traceData.pesananTerkait.jejakScope3}</strong></p>
+                    <p>Emisi Dihindari: <strong className="text-[#2F5D3A] font-semibold">{traceData.pesananTerkait.co2eDihindari}</strong></p>
                   </div>
                 </div>
                 <Link

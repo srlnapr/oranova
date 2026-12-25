@@ -22,9 +22,9 @@ export function HowItWorksContrast() {
     },
     {
       num: "2",
-      title: "Diolah per Batch Bersertifikat",
-      desc: "Kulit dikeringkan dengan heat pump hemat energi, diekstraksi pektin-selulosa, lalu diekstrusi jadi bioplastik. Biaya dicatat per aktivitas (ABC).",
-      badge: "Zero-Waste Lab",
+      title: "Diolah per Batch Terdokumentasi",
+      desc: "Kulit dikeringkan dengan heat pump (220 kWh/batch), diekstraksi pektin-selulosa, lalu diekstrusi jadi bioplastik. Biaya dicatat per aktivitas (ABC).",
+      badge: "Proses Terukur",
       icon: Factory,
     },
     {
@@ -37,49 +37,45 @@ export function HowItWorksContrast() {
     {
       num: "4",
       title: "Sertifikat Dampak Terbit Otomatis",
-      desc: "Sertifikat dampak berisi data jejak Scope 3 Kategori 1 dan emisi metana yang dihindari langsung terakumulasi ke portal ritel, siap diekspor ke format PSPK 2.",
-      badge: "Siap Audit ESG",
+      desc: "Sertifikat dampak berisi data jejak Scope 3 Kategori 1 dan emisi metana yang dihindari (terpisah) langsung terakumulasi ke portal ritel untuk PSPK 2.",
+      badge: "Mendukung Audit ESG",
       icon: FileText,
     },
   ];
 
   return (
-    <section id="cara-kerja" className="scroll-mt-20 py-14 lg:py-16 bg-gradient-to-b from-[#2F5D3A] via-[#285032] to-[#24462C] text-white relative overflow-hidden">
-      {/* Soft atmospheric ambient glow */}
-      <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-[#8FB58A]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-10 -left-10 w-[450px] h-[450px] bg-[#F2A65A]/10 rounded-full blur-3xl pointer-events-none" />
-
+    <section id="cara-kerja" className="scroll-mt-20 py-14 lg:py-16 bg-[#2F5D3A] text-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Top Eyebrow */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#DDEBF2] text-xs font-semibold mb-4">
-            <SparkleIcon className="w-3.5 h-3.5 text-[#F2A65A]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#DDEBF2] text-xs font-medium mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF8F1F]" />
             <span>Alur Sirkular Terintegrasi</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-normal tracking-tight text-white leading-tight">
             Dari gerobak jeruk ke laporan tahunan{" "}
-            <span className="font-semibold text-[#8FB58A]">dalam 4 langkah</span>.
+            <span className="font-semibold text-[#8FB58A]">dalam 4 langkah</span>
           </h2>
         </div>
 
         {/* Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-          {/* Left Column: Interactive Frosted Glass Simulator Card */}
+          {/* Left Column: Interactive Simulator Card */}
           <div className="lg:col-span-5">
-            <div className="bg-white/10 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 border border-white/20 shadow-2xl space-y-6">
+            <div className="bg-white/10 rounded-3xl p-6 sm:p-8 border border-white/15 shadow-lg space-y-6">
 
               {/* Card Header with Sim Badge */}
               <div className="flex items-center justify-between pb-4 border-b border-white/15">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#F2A65A] animate-pulse" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-white">
+                  <span className="w-2 h-2 rounded-full bg-[#FF8F1F]" />
+                  <span className="text-xs font-semibold text-white">
                     Simulator Dampak Pesanan
                   </span>
                 </div>
-                <span className="text-[10px] font-mono bg-white/15 text-[#DDEBF2] px-2.5 py-1 rounded-full border border-white/20">
-                  Real-time Calc
+                <span className="text-[11px] font-mono text-white/75">
+                  Data simulasi
                 </span>
               </div>
 
@@ -116,15 +112,15 @@ export function HowItWorksContrast() {
                   <p className="text-xl font-normal text-[#F2A65A] tabular-nums mt-1 font-mono font-semibold">
                     {formatNumber(Math.round(impact.netCo2eDihindari))} <span className="text-xs font-sans font-normal text-white">kg CO2e</span>
                   </p>
-                  <p className="text-[10px] text-white/60 mt-1">Metana TPA + Fosil</p>
+                  <p className="text-[10px] text-white/60 mt-1">9,19 g/kantong · Metana TPA + HDPE</p>
                 </div>
 
                 <div className="bg-white/10 p-3.5 rounded-2xl border border-white/15">
-                  <p className="text-[11px] text-[#DDEBF2]">Kresek Tergantikan</p>
+                  <p className="text-[11px] text-[#DDEBF2]">Jejak Scope 3 (Kat. 1)</p>
                   <p className="text-xl font-normal text-white tabular-nums mt-1 font-mono font-semibold">
-                    {formatNumber(Math.round(impact.kresekKg))} <span className="text-xs font-sans font-normal text-white">kg HDPE</span>
+                    {formatNumber(Math.round(impact.jejakScope3Kategori1Kg))} <span className="text-xs font-sans font-normal text-white">kg CO2e</span>
                   </p>
-                  <p className="text-[10px] text-white/60 mt-1">Basis 8,12g/lembar</p>
+                  <p className="text-[10px] text-white/60 mt-1">23,18 g/kantong · Terpisah</p>
                 </div>
 
                 <div className="bg-white/10 p-3.5 rounded-2xl border border-white/15">
@@ -132,7 +128,7 @@ export function HowItWorksContrast() {
                   <p className="text-xl font-normal text-[#8FB58A] tabular-nums mt-1 font-mono font-semibold">
                     {formatNumber(Math.round(impact.kulitBasahKg))} <span className="text-xs font-sans font-normal text-white">kg</span>
                   </p>
-                  <p className="text-[10px] text-white/60 mt-1">Bahan baku non-pangan</p>
+                  <p className="text-[10px] text-white/60 mt-1">Kresek diganti: {formatNumber(Math.round(impact.kresekKg))} kg</p>
                 </div>
 
                 <div className="bg-white/10 p-3.5 rounded-2xl border border-white/15">
@@ -140,13 +136,13 @@ export function HowItWorksContrast() {
                   <p className="text-lg font-normal text-white tabular-nums mt-1 font-mono font-semibold">
                     {formatRupiah(Math.round(insentifUmkm))}
                   </p>
-                  <p className="text-[10px] text-white/60 mt-1">Tarif Rp 500/kg</p>
+                  <p className="text-[10px] text-white/60 mt-1">Tarif seragam Rp500/kg</p>
                 </div>
               </div>
 
               {/* Footer Note */}
               <p className="text-[11px] text-center text-white/70 pt-2 border-t border-white/15">
-                * Parameter rumus merujuk pada standar IPCC 2006 AR6 &amp; Batóri et al. (2019)
+                * Parameter simulasi: IPCC 2006 (GWP biogenik 27,0), Scope 3 Kat. 1 &amp; emisi dihindari dilaporkan terpisah
               </p>
 
             </div>

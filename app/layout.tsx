@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Oranova Sustainability Accounting Ledger — From Peel to Possibility",
   description:
-    "Ekosistem kemasan bioplastik kulit jeruk terintegrasi Oranova Sustainability Accounting Ledger. Dilengkapi sertifikat dampak berisi data Scope 3 dan emisi yang dihindari, siap audit PSPK 1 & PSPK 2.",
+    "Ekosistem kemasan bioplastik kulit jeruk terintegrasi Oranova Sustainability Accounting Ledger. Dilengkapi sertifikat dampak berisi data Scope 3 dan emisi yang dihindari, dirancang untuk mendukung audit PSPK 1 & PSPK 2.",
   keywords: [
     "Oranova",
     "bioplastik kulit jeruk",

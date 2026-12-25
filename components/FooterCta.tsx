@@ -25,7 +25,7 @@ export function FooterCta() {
                 <span className="font-semibold text-[#2F5D3A]">di cabang Anda</span>?
               </h2>
               <p className="mt-3 text-base text-[#5B6B7A] leading-relaxed">
-                Minta sampel fisik kantong Oranova dan contoh sertifikat dampak berisi data Scope 3 dan emisi yang dihindari, siap audit bersama komite keberlanjutan dan tim keuangan Anda.
+                Minta sampel fisik kantong Oranova dan contoh sertifikat dampak berisi data Scope 3 dan emisi yang dihindari, dirancang untuk mendukung audit bersama komite keberlanjutan dan tim keuangan Anda.
               </p>
             </div>
 
@@ -64,7 +64,7 @@ export function FooterCta() {
             <div className="md:col-span-1 space-y-3">
               <OranovaLogo subtitle="Sustainability Accounting Ledger" variant="dark" size="md" />
               <p className="text-xs text-white/70 leading-relaxed pt-1">
-                Bioplastik dari limbah kulit jeruk pemasok lokal untuk ritel modern. Dilengkapi sertifikat dampak berisi data Scope 3 dan emisi yang dihindari, siap audit PSPK 1 &amp; PSPK 2.
+                Bioplastik dari limbah kulit jeruk pemasok lokal untuk ritel modern. Dilengkapi sertifikat dampak berisi data Scope 3 dan emisi yang dihindari, dirancang untuk mendukung audit PSPK 1 &amp; PSPK 2.
               </p>
               <p className="text-[11px] font-mono text-[#A7D1AB] pt-1 flex items-center gap-1.5">
                 <SparkleIcon className="w-2.5 h-2.5 text-[#FF8F1F]" />

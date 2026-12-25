@@ -17,6 +17,8 @@ import {
   ShieldCheck
 } from "lucide-react";
 import { OranovaLogo } from "@/components/OranovaLogo";
+import { hitungAbcBatch, hitungBep } from "@/lib/calc";
+import { formatNumber, formatRupiah } from "@/lib/utils";
 
 type AkunInternal = "manajemen" | "auditor";
 
@@ -37,10 +39,10 @@ const INTERNAL_ACCOUNTS: Record<AkunInternal, {
     defaultHref: "/internal/hpp?akun=manajemen",
   },
   auditor: {
-    label: "Auditor & Juri IAI",
-    namaUser: "Dewan Juri & Auditor",
+    label: "Auditor",
+    namaUser: "Tim Auditor Independen",
     jabatan: "Oranova Ledger: Panel Verifikasi & Audit Trail",
-    inisial: "IA",
+    inisial: "AU",
     fokus: "Fokus: Ledger 3 Tingkat, ECA & Kepatuhan PSPK 2",
     defaultHref: "/internal/ledger?akun=auditor",
   },
@@ -109,14 +111,14 @@ function InternalLayoutInner({ children }: { children: React.ReactNode }) {
                 <ShieldCheck className="w-3.5 h-3.5 text-[#2F5D3A]" /> Audit Model
               </span>
               <span className="text-[10px] bg-[#2F5D3A]/10 text-[#2F5D3A] font-bold px-1.5 py-0.5 rounded">
-                NYBPC 2027
+                Data simulasi
               </span>
             </div>
             <div className="text-xs font-bold text-[#1F2A37]">
-              HPP Riil: Rp 534 / kantong
+              HPP Penuh (45k): {formatRupiah(Math.round(hitungAbcBatch(45_000).hppPenuhPerKantong))} / kantong
             </div>
             <p className="text-[10px] text-[#5B6B7A] leading-relaxed">
-              Titik impas (BEP): 55.302 kantong/bln.
+              Titik impas (BEP): {formatNumber(Math.round(hitungBep().bepUnitPerBulan))} kantong/bln.
             </p>
           </div>
 

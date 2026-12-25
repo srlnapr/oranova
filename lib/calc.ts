@@ -1,25 +1,41 @@
-import { KANTONG, EF, ENERGI, HARGA, BIAYA_TETAP_BULANAN } from "./constants";
+import {
+  KANTONG,
+  PRODUKSI_BATCH,
+  EF,
+  HARGA,
+  BIAYA_VARIABEL_BATCH,
+  BIAYA_TETAP_BULANAN,
+} from "./constants";
 
 /**
- * Hitung dampak emisi per kantong Oranova (Skenario B: pengering heat pump)
+ * Hitung dampak emisi per jumlah kantong Oranova secara penuh (dibulatkan saat ditampilkan).
+ * Memisahkan Jejak Produk Scope 3 Kategori 1 dan Emisi Bersih Dihindari.
  */
 export function hitungDampakKantong(jumlahKantong: number, _skenario?: string) {
-  // 1. Kresek HDPE yang digantikan
+  const { outputTeoretis, kulitBasahKg: kulitPerBatchKg, kwhPengeringan, kwhEkstrusi, gliserolKg, matriksKg } =
+    PRODUKSI_BATCH;
+
+  // 1. HDPE digantikan: 8,12 g x 2,05 = 16,646 g CO2e / kantong
   const kresekKg = jumlahKantong * KANTONG.kresekKg;
-  // Emisi kresek HDPE dihindari = resin + ekstrusi film (sekitar 0.0156 kg CO2e / kantong)
-  const co2eHdpeDihindari = kresekKg * (EF.hdpeResin + ENERGI.ekstrusiKwhPerKg * EF.grid);
+  const co2eHdpeDihindari = kresekKg * EF.hdpeProduksi;
 
-  // 2. Kulit jeruk basah yang dialihkan dari TPA
-  // 1 kantong butuh ~39.1 g kulit basah
-  const kulitBasahPerKantongKg = 0.0391;
+  // 2. Metana TPA dicegah: (500 / 12.780) kg x 0,4017 = 15,716 g CO2e / kantong
+  const kulitBasahPerKantongKg = kulitPerBatchKg / outputTeoretis;
   const kulitBasahKg = jumlahKantong * kulitBasahPerKantongKg;
-  const co2eMetanaTpaDihindari = kulitBasahKg * EF.metanaTpa;
+  const co2eMetanaTpaDihindari = kulitBasahKg * EF.metanaTpaBiogenik;
 
-  // 3. Emisi produksi Oranova (gliserol, gula, listrik heat pump, listrik ekstrusi)
-  const co2eProduksiSendiri = jumlahKantong * 0.0142; // Skenario B
+  // 3. Jejak produk Scope 3 Kategori 1 (proses + bahan)
+  // Listrik proses: (220 + 73,8) x 0,761 / 12.780 = 17,495 g CO2e / kantong
+  const co2eListrikProsesPerKantong = ((kwhPengeringan + kwhEkstrusi) * EF.gridPln) / outputTeoretis;
+  // Gliserol & matriks: 36,3 kg x 2,0 / 12.780 = 5,681 g CO2e / kantong
+  const co2eBahanPerKantong = ((gliserolKg + matriksKg) * EF.gliserolDanMatriksAsumsi) / outputTeoretis;
 
-  // 4. Net Avoided CO2e
-  const netCo2eDihindari = co2eHdpeDihindari + co2eMetanaTpaDihindari - co2eProduksiSendiri;
+  const co2eListrikProses = jumlahKantong * co2eListrikProsesPerKantong;
+  const co2eBahanPendukung = jumlahKantong * co2eBahanPerKantong;
+  const jejakScope3Kategori1Kg = co2eListrikProses + co2eBahanPendukung; // 23,175 g / kantong
+
+  // 4. Emisi bersih dihindari: 16,646 + 15,716 - 23,175 = 9,187 g / kantong (9,19 g)
+  const netCo2eDihindari = co2eHdpeDihindari + co2eMetanaTpaDihindari - jejakScope3Kategori1Kg;
 
   return {
     jumlahKantong,
@@ -27,7 +43,10 @@ export function hitungDampakKantong(jumlahKantong: number, _skenario?: string) {
     kulitBasahKg,
     co2eHdpeDihindari,
     co2eMetanaTpaDihindari,
-    co2eProduksiSendiri,
+    co2eListrikProses,
+    co2eBahanPendukung,
+    co2eProduksiSendiri: jejakScope3Kategori1Kg,
+    jejakScope3Kategori1Kg,
     netCo2eDihindari,
     // Convenience aliases
     netEmisiTerhindarKg: netCo2eDihindari,
@@ -35,7 +54,7 @@ export function hitungDampakKantong(jumlahKantong: number, _skenario?: string) {
     kulitJerukBasahKg: kulitBasahKg,
     emisiProduksiHdpeKg: co2eHdpeDihindari,
     emisiMetanaTpaTerhindarKg: co2eMetanaTpaDihindari,
-    emisiPengeringanOranovaKg: co2eProduksiSendiri,
+    emisiPengeringanOranovaKg: jejakScope3Kategori1Kg,
   };
 }
 
@@ -50,94 +69,82 @@ export interface ActivityDetail {
 }
 
 /**
- * Hitung Activity-Based Costing (ABC) per batch 500 kg kulit
+ * Hitung Activity-Based Costing (ABC) per batch 500 kg kulit (12.780 kantong teoretis)
  */
 export function hitungAbcBatch(volumeBulananKantong = 45_000) {
-  const kulitInputKg = 500;
-  const outputTeoretis = 12_780; // kantong
+  const { kulitBasahKg: kulitInputKg, outputTeoretis, outputAktualQc } = PRODUKSI_BATCH;
+  const bv = BIAYA_VARIABEL_BATCH;
 
-  // 1. Pengumpulan & sortasi (beli ke pemasok)
-  const biayaSortasi = kulitInputKg * HARGA.kulitPerKg; // Rp 250.000
+  const subtotalVariabel = bv.totalBatch; // Rp1.535.667 (termasuk cadangan 10% Rp139.606)
+  const biayaVariabelPerKantong = subtotalVariabel / outputTeoretis; // Rp120,1617... -> tampil Rp120,2
 
-  // 2. Pengeringan & penepungan (326.9 kg air * 0.242 kWh/kg = 79.1 kWh)
-  const kwhPengering = 79.1;
-  const biayaPengeringan = kwhPengering * HARGA.listrikPerKwh; // Rp 88.197
-
-  // 3a. Gliserol 12.1 kg
-  const biayaGliserol = 12.1 * HARGA.gliserolPerKg; // Rp 193.827
-  // 3b. Gula 24.2 kg
-  const biayaGula = 24.2 * HARGA.gulaPerKg; // Rp 464.919
-
-  // 4. Ekstrusi film (210.8 kg * 0.35 kWh = 73.8 kWh)
-  const kwhExtruder = 73.8;
-  const biayaEkstrusi = kwhExtruder * HARGA.listrikPerKwh; // Rp 82.228
-
-  const subtotalVariabel = biayaSortasi + biayaPengeringan + biayaGliserol + biayaGula + biayaEkstrusi; // ~ Rp 1.079.171
-  const biayaVariabelPerKantong = subtotalVariabel / outputTeoretis; // ~ Rp 84,4
-
-  // 5. Alokasi biaya tetap bulanan (Rp 20.240.360 / volumeBulanan)
   const tarifTetapPerKantong = BIAYA_TETAP_BULANAN / volumeBulananKantong;
   const alokasiTetapBatch = tarifTetapPerKantong * outputTeoretis;
 
   const totalBiayaBatch = subtotalVariabel + alokasiTetapBatch;
-  const hppPerKantong = totalBiayaBatch / outputTeoretis;
+  const hppPerKantong = biayaVariabelPerKantong + tarifTetapPerKantong;
 
   const rincianAktivitas: ActivityDetail[] = [
     {
       no: 1,
-      nama: "Pengumpulan & Sortasi Kulit",
-      costDriver: "Kg kulit jeruk segar",
-      konsumsiDriver: "500 kg",
-      tarifDriver: "Rp 500 / kg",
-      totalBiayaPool: biayaSortasi,
-      biayaPerKantong: biayaSortasi / outputTeoretis,
+      nama: "Pengumpulan & Penjemputan Kulit",
+      costDriver: "Kg kulit jeruk basah + rit jemput",
+      konsumsiDriver: "500 kg + logistik",
+      tarifDriver: "Rp500/kg + Rp65.000",
+      totalBiayaPool: bv.pengumpulanDanPenjemputan.total,
+      biayaPerKantong: bv.pengumpulanDanPenjemputan.total / outputTeoretis,
     },
     {
       no: 2,
-      nama: "Pengeringan Heat Pump & Ekstraksi Pektin-Selulosa",
+      nama: "Pengeringan Heat Pump",
       costDriver: "kWh listrik pengering",
-      konsumsiDriver: "79,1 kWh",
-      tarifDriver: "Rp 1.115 / kWh",
-      totalBiayaPool: biayaPengeringan,
-      biayaPerKantong: biayaPengeringan / outputTeoretis,
+      konsumsiDriver: "220 kWh",
+      tarifDriver: "Rp1.115 / kWh",
+      totalBiayaPool: bv.pengeringan.total,
+      biayaPerKantong: bv.pengeringan.total / outputTeoretis,
     },
     {
       no: 3,
-      nama: "Formulasi Gliserol",
-      costDriver: "Kg gliserol USP",
-      konsumsiDriver: "12,1 kg",
-      tarifDriver: "Rp 16.019 / kg",
-      totalBiayaPool: biayaGliserol,
-      biayaPerKantong: biayaGliserol / outputTeoretis,
+      nama: "Ekstraksi Pektin-Selulosa & Pemlastis",
+      costDriver: "Asam sitrat + 12,1 kg gliserol",
+      konsumsiDriver: "Batch + 12,1 kg",
+      tarifDriver: "Rp42.000 + Rp193.600",
+      totalBiayaPool: bv.ekstraksiDanPemlastis.total,
+      biayaPerKantong: bv.ekstraksiDanPemlastis.total / outputTeoretis,
     },
     {
       no: 4,
-      nama: "Formulasi Gula/Pati & Aditif",
-      costDriver: "Kg bahan matriks",
+      nama: "Compounding (Matriks & Aditif)",
+      costDriver: "24,2 kg matriks & aditif",
       konsumsiDriver: "24,2 kg",
-      tarifDriver: "Rp 19.212 / kg",
-      totalBiayaPool: biayaGula,
-      biayaPerKantong: biayaGula / outputTeoretis,
+      tarifDriver: "Rp19.189 / kg",
+      totalBiayaPool: bv.compoundingMatriksAditif,
+      biayaPerKantong: bv.compoundingMatriksAditif / outputTeoretis,
     },
     {
       no: 5,
-      nama: "Ekstrusi & Pembuatan Kantong",
-      costDriver: "kWh mesin ekstruder",
-      konsumsiDriver: "73,8 kWh",
-      tarifDriver: "Rp 1.115 / kWh",
-      totalBiayaPool: biayaEkstrusi,
-      biayaPerKantong: biayaEkstrusi / outputTeoretis,
+      nama: "Pencetakan & Pengemasan",
+      costDriver: "73,8 kWh + tinta + kemasan",
+      konsumsiDriver: "73,8 kWh + paket",
+      tarifDriver: "Rp82.287 + Rp53.500",
+      totalBiayaPool: bv.pencetakanDanPengemasan.total,
+      biayaPerKantong: bv.pencetakanDanPengemasan.total / outputTeoretis,
+    },
+    {
+      no: 6,
+      nama: "Cadangan Biaya Variabel (10%)",
+      costDriver: "10% dari subtotal Rp1.396.061",
+      konsumsiDriver: "10%",
+      tarifDriver: "Buffer varians proses",
+      totalBiayaPool: bv.cadangan10Persen,
+      biayaPerKantong: bv.cadangan10Persen / outputTeoretis,
     },
   ];
 
   return {
     kulitInputKg,
     outputTeoretis,
-    biayaSortasi,
-    biayaPengeringan,
-    biayaGliserol,
-    biayaGula,
-    biayaEkstrusi,
+    outputAktualQc,
     subtotalVariabel,
     biayaVariabelPerKantong,
     alokasiTetapBatch,
@@ -153,17 +160,17 @@ export function hitungAbcBatch(volumeBulananKantong = 45_000) {
 }
 
 /**
- * Hitung BEP (Break-Even Point)
- * Mendukung pendapatan sampingan per kantong (misal penjualan ampas sisa ekstraksi untuk kompos)
+ * Hitung BEP (Break-Even Point) dengan nilai penuh
+ * Default pendapatan sampingan ampas kompos = Rp0 (opsional via slider)
  */
 export function hitungBep(
   hargaJual = HARGA.jualPerKantong,
   arg2: number = BIAYA_TETAP_BULANAN,
-  arg3: number = 84.44,
+  arg3: number = BIAYA_VARIABEL_BATCH.totalBatch / PRODUKSI_BATCH.outputTeoretis,
   pendapatanSampinganPerUnit = 0
 ) {
   let biayaTetap = BIAYA_TETAP_BULANAN;
-  let biayaVariabel = 84.44;
+  let biayaVariabel = BIAYA_VARIABEL_BATCH.totalBatch / PRODUKSI_BATCH.outputTeoretis;
 
   if (arg2 < 1000) {
     biayaVariabel = arg2;

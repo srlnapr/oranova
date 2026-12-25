@@ -125,7 +125,9 @@ function RitelLayoutInner({ children }: { children: React.ReactNode }) {
               <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-[#2F5D3A]">
                 Manajer Akun B2B
               </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="text-[9px] font-mono bg-[#2F5D3A]/10 text-[#2F5D3A] px-1.5 py-0.5 rounded font-semibold">
+                Data simulasi
+              </span>
             </div>
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-[#2F5D3A] text-white flex items-center justify-center text-[11px] font-bold shrink-0">

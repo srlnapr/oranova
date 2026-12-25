@@ -21,6 +21,7 @@ import {
   Target
 } from "lucide-react";
 import { PILOT_STATS, RECORD_BINTANG } from "@/lib/constants";
+import { hitungDampakKantong } from "@/lib/calc";
 import { PESANAN_LIST } from "@/lib/data/pesanan";
 import { formatNumber, formatRupiah } from "@/lib/utils";
 
@@ -29,17 +30,23 @@ function RitelRingkasanContent() {
   const peran = searchParams.get("peran") || "keberlanjutan";
   const [selectedOrder, setSelectedOrder] = useState("ORD-2027-0142");
 
-  // Monthly emissions data (Jan–Jun 2027)
-  const monthlyData = [
-    { bulan: "Jan", co2e: 297, kantong: 9000, active: false },
-    { bulan: "Feb", co2e: 595, kantong: 18000, active: false },
-    { bulan: "Mar", co2e: 892, kantong: 27000, active: false },
-    { bulan: "Apr", co2e: 1189, kantong: 36000, active: false },
-    { bulan: "Mei", co2e: 1486, kantong: 45000, active: false },
-    { bulan: "Jun", co2e: 1486, kantong: 45000, active: true },
-  ];
+  const totalImpact = hitungDampakKantong(180_000);
+  const ord142Impact = hitungDampakKantong(25_000);
 
-  const maxCo2e = 1600;
+  // Monthly emissions data (Jan–Jun 2027) computed from centralized formula
+  const monthlyData = [
+    { bulan: "Jan", kantong: 9000, active: false },
+    { bulan: "Feb", kantong: 18000, active: false },
+    { bulan: "Mar", kantong: 27000, active: false },
+    { bulan: "Apr", kantong: 36000, active: false },
+    { bulan: "Mei", kantong: 45000, active: false },
+    { bulan: "Jun", kantong: 45000, active: true },
+  ].map((m) => ({
+    ...m,
+    co2e: Math.round(hitungDampakKantong(m.kantong).netCo2eDihindari),
+  }));
+
+  const maxCo2e = 480;
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
@@ -163,11 +170,11 @@ function RitelRingkasanContent() {
               </div>
             </div>
             <div>
-              <p className="text-2xl font-bold text-[#2F5D3A] tabular-nums">100% Siap Audit</p>
-              <p className="text-xs text-[#5B6B7A] mt-1">Scope 3 Cat 1: 2.556 kg CO₂e</p>
+              <p className="text-2xl font-bold text-[#2F5D3A] tabular-nums">Dirancang untuk Audit</p>
+              <p className="text-xs text-[#5B6B7A] mt-1">Scope 3 Kat. 1: {formatNumber(Math.round(totalImpact.jejakScope3Kategori1Kg))} kg CO2e</p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-              Terpisah dari 5.945 kg emisi dihindari
+              Terpisah dari {formatNumber(Math.round(totalImpact.netCo2eDihindari))} kg emisi dihindari (Simulasi)
             </p>
           </div>
 
@@ -199,14 +206,14 @@ function RitelRingkasanContent() {
             </div>
             <div>
               <p className="text-3xl font-display font-bold text-[#D98238] tabular-nums">
-                5.945 <span className="text-sm font-sans font-normal text-[#5B6B7A]">kg CO2e</span>
+                {formatNumber(Math.round(totalImpact.netCo2eDihindari))} <span className="text-sm font-sans font-normal text-[#5B6B7A]">kg CO2e</span>
               </p>
               <p className="text-xs text-[#2F5D3A] font-semibold mt-1 flex items-center gap-1">
-                <TrendingUp className="w-3.5 h-3.5" /> Jejak Scope 3 Cat 1: 2.556 kg
+                <TrendingUp className="w-3.5 h-3.5" /> Jejak Scope 3 Kat. 1: {formatNumber(Math.round(totalImpact.jejakScope3Kategori1Kg))} kg
               </p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-              Dilaporkan terpisah sesuai GHG Protocol
+              Dilaporkan terpisah sesuai GHG Protocol · Data simulasi
             </p>
           </div>
 
@@ -313,7 +320,7 @@ function RitelRingkasanContent() {
                   <Store className="w-5 h-5" />
                 </div>
                 <span className="text-[11px] font-semibold text-[#1F2A37]">1. Kulit Disetor</span>
-                <p className="text-[10px] text-[#5B6B7A] mt-0.5">978 kg dari 6 UMKM</p>
+                <p className="text-[10px] text-[#5B6B7A] mt-0.5">{formatNumber(Math.round(ord142Impact.kulitBasahKg))} kg dari 6 pemasok</p>
                 <span className="text-[9px] font-mono text-[#2F5D3A] bg-[#2F5D3A]/10 px-2 py-0.5 rounded-full mt-2">
                   15–17 Mei 2027
                 </span>
@@ -352,7 +359,7 @@ function RitelRingkasanContent() {
                   <FileText className="w-5 h-5" />
                 </div>
                 <span className="text-[11px] font-semibold text-[#2F5D3A]">4. Sertifikat Terbit</span>
-                <p className="text-[10px] font-bold text-[#D98238] mt-0.5">826 kg CO2e</p>
+                <p className="text-[10px] font-bold text-[#D98238] mt-0.5">{formatNumber(Math.round(ord142Impact.netCo2eDihindari))} kg CO2e dihindari</p>
                 <Link
                   href="/ritel/sertifikat"
                   className="text-[9px] font-semibold text-[#2F5D3A] hover:underline mt-2"
@@ -366,7 +373,7 @@ function RitelRingkasanContent() {
 
           <div className="bg-[#FAF6EF] p-4 rounded-2xl border border-[#E2D7C3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
             <p className="text-[#5B6B7A]">
-              Pesanan <strong className="text-[#1F2A37]">ORD-2027-0142</strong> telah diverifikasi dan siap dilampirkan pada laporan inventaris Scope 3 Kategori 1 semester I.
+              Pesanan <strong className="text-[#1F2A37]">ORD-2027-0142</strong> (data simulasi) memiliki jejak Scope 3 Kat. 1 sebesar <strong>{formatNumber(Math.round(ord142Impact.jejakScope3Kategori1Kg))} kg CO2e</strong> dan emisi dihindari <strong>{formatNumber(Math.round(ord142Impact.netCo2eDihindari))} kg CO2e</strong>.
             </p>
             <Link
               href="/ritel/pesanan/ORD-2027-0142"
@@ -484,7 +491,7 @@ function RitelRingkasanContent() {
               <span className="w-3 h-3 rounded bg-[#8DA38E]/50" /> Realisasi Kuartal I
               <span className="w-3 h-3 rounded bg-[#D98238]" /> Realisasi Kuartal II
             </span>
-            <span className="font-mono">Total Akumulasi: 5.945 kg CO2e</span>
+            <span className="font-mono">Total Akumulasi: {formatNumber(Math.round(totalImpact.netCo2eDihindari))} kg CO2e</span>
           </div>
         </div>
 

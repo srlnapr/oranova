@@ -39,7 +39,7 @@ export default async function LacakIdPage({ params }: LacakIdPageProps) {
           </Link>
           <div className="flex items-center gap-2 text-xs font-mono text-[#2F5D3A] bg-white/70 px-3.5 py-1.5 rounded-full border border-white shadow-sm">
             <QrCode className="w-3.5 h-3.5" />
-            <span>Scan QR Terverifikasi: {id}</span>
+            <span>Simulasi Scan QR: {id}</span>
           </div>
         </div>
 
@@ -50,7 +50,7 @@ export default async function LacakIdPage({ params }: LacakIdPageProps) {
             Hasil Lacak <span className="font-semibold text-[#2F5D3A] font-mono">{id}</span>
           </h1>
           <p className="text-sm text-[#5B6B7A]">
-            Data rantai pasok dari UMKM penyetor limbah kulit jeruk hingga pesanan ritel modern terkait.
+            Data simulasi rantai pasok dari pemasok limbah kulit jeruk hingga pesanan ritel modern terkait.
           </p>
         </div>
 

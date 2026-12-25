@@ -6,6 +6,7 @@ import { Store, Factory, ShoppingBag, CheckCircle2, ChevronRight, Copy, Check, A
 import { SETORAN_LIST, Setoran } from "@/lib/data/setoran";
 import { BATCH_LIST, Batch } from "@/lib/data/batch";
 import { PESANAN_LIST, Pesanan } from "@/lib/data/pesanan";
+import { hitungAbcBatch } from "@/lib/calc";
 import { formatNumber, formatRupiah } from "@/lib/utils";
 
 interface TraceTreeProps {
@@ -36,7 +37,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2F5D3A]/10 text-[#2F5D3A] text-xs font-semibold mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Rantai Pasok Terverifikasi</span>
+            <span>Simulasi Rantai Pasok · Data Simulasi</span>
           </div>
           <div className="flex items-center gap-3">
             <h2 className="text-2xl sm:text-3xl font-normal text-[#1F2A37] tracking-tight">
@@ -51,7 +52,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
             </button>
           </div>
           <p className="text-xs sm:text-sm text-[#5B6B7A] mt-1">
-            Produksi: {activeBatch.tanggalProduksi} · Bahan Baku: {activeBatch.kulitInputKg} kg kulit jeruk basah dari {batchSetorans.length} UMKM
+            Produksi: {activeBatch.tanggalProduksi} · Bahan Baku: {activeBatch.kulitInputKg} kg kulit jeruk basah dari {batchSetorans.length} pemasok
           </p>
         </div>
 
@@ -109,9 +110,9 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                 </span>
               </div>
               <div className="bg-[#2F5D3A]/10 p-3 rounded-2xl border border-[#2F5D3A]/15">
-                <span className="text-[#2F5D3A] block text-[11px] font-medium">CO2e Dihindari</span>
+                <span className="text-[#2F5D3A] block text-[11px] font-medium">Dihindari / Scope 3</span>
                 <span className="font-semibold text-sm text-[#2F5D3A] tabular-nums font-mono">
-                  {relatedOrder.co2eDihindariKg} kg
+                  {relatedOrder.co2eDihindariKg} / {relatedOrder.jejakScope3Kg} kg
                 </span>
               </div>
               <div className="bg-white/60 p-3 rounded-2xl border border-white/70">
@@ -169,9 +170,9 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                 </span>
               </div>
               <div className="bg-white/60 p-3 rounded-2xl border border-white/70">
-                <span className="text-[#5B6B7A] block text-[11px]">HPP ABC Juni</span>
+                <span className="text-[#5B6B7A] block text-[11px]">HPP Penuh (45k/bln)</span>
                 <span className="font-semibold text-sm text-[#2F5D3A] font-mono">
-                  Rp 534 /kantong
+                  {formatRupiah(Math.round(hitungAbcBatch(45_000).hppPenuhPerKantong))}/kantong
                 </span>
               </div>
             </div>
@@ -270,7 +271,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                 <div>
                   <span className="text-[#5B6B7A] block text-[11px]">Dampak Lingkungan Setoran Ini</span>
                   <p className="text-[#2F5D3A] font-medium pt-0.5">
-                    Mencegah ~{formatNumber(selectedSetoran.beratKg * 0.81, 1)} kg CO2e gas metana lepas ke udara di TPA.
+                    Mencegah ~{formatNumber(selectedSetoran.beratKg * 0.4017, 1)} kg CO₂e gas metana TPA (GWP biogenik 27,0).
                   </p>
                 </div>
               </div>
@@ -280,7 +281,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                   href="/pemasok"
                   className="btn-ghost w-full text-center !py-2.5 !text-xs"
                 >
-                  Lihat Portal Pemasok UMKM
+                  Lihat Portal Pemasok
                 </Link>
               </div>
             </div>
@@ -293,17 +294,17 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-[#1F2A37]">Audit Kepatuhan PSPK 2</h4>
-                <p className="text-[11px] text-[#5B6B7A]">Data ketertelusuran siap audit juri IAI</p>
+                <h4 className="text-sm font-semibold text-[#1F2A37]">Kepatuhan PSPK 2 (Simulasi)</h4>
+                <p className="text-[11px] text-[#5B6B7A]">Dirancang untuk mendukung audit</p>
               </div>
             </div>
 
             <p className="text-xs text-[#5B6B7A] leading-relaxed">
-              Setiap lembar kantong fisik dengan QR code ini terhubung ke ID Batch yang mencatat konsumsi bahan baku, pemakaian listrik, dan riwayat setoran UMKM tanpa data yang di-hardcode.
+              Setiap lembar kantong dengan QR code ini terhubung ke ID Batch yang mencatat konsumsi bahan baku, pemakaian listrik, dan riwayat setoran 6 pemasok (UMKM, industri olahan buah, &amp; bank sampah) dari data terpusat.
             </p>
 
             <div className="pt-2 text-[11px] font-mono text-[#5B6B7A] bg-white/60 p-2.5 rounded-xl border border-white/80">
-              SHA-256 Ledger: 7f83b165...94a12e
+              Status Ledger: Data Simulasi MVP
             </div>
           </div>
 

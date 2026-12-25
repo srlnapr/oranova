@@ -83,7 +83,7 @@ export default function InternalLedgerPage() {
           </div>
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2F5D3A] bg-[#2F5D3A]/10 px-3 py-1 rounded-full">
             <ShieldCheck className="w-3.5 h-3.5" />
-            Valid & Terverifikasi
+            Simulasi Ledger
           </span>
         </div>
 
@@ -92,8 +92,8 @@ export default function InternalLedgerPage() {
 
       {/* Raw Batch Table */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2D7C3] shadow-sm overflow-hidden space-y-4">
-        <h3 className="text-sm font-semibold text-[#1F2A37] uppercase tracking-wider">
-          Daftar Batch Produksi Terverifikasi (H1 2027)
+        <h3 className="text-sm font-semibold text-[#1F2A37]">
+          Daftar Batch Produksi (Data Simulasi)
         </h3>
 
         <div className="overflow-x-auto">
@@ -102,8 +102,8 @@ export default function InternalLedgerPage() {
               <tr className="border-b border-[#FAF6EF] text-[#5B6B7A] font-semibold">
                 <th className="py-2.5 px-3">Batch ID</th>
                 <th className="py-2.5 px-3">Tanggal Produksi</th>
-                <th className="py-2.5 px-3 text-right">Volume (pcs)</th>
-                <th className="py-2.5 px-3 text-right">Bahan Basah (kg)</th>
+                <th className="py-2.5 px-3 text-right">Aktual QC (Teoretis)</th>
+                <th className="py-2.5 px-3 text-right">Bahan Basah</th>
                 <th className="py-2.5 px-3">Pengeringan</th>
                 <th className="py-2.5 px-3">Ketebalan</th>
                 <th className="py-2.5 px-3">Status Uji</th>
@@ -115,14 +115,16 @@ export default function InternalLedgerPage() {
                 <tr key={b.id} className="hover:bg-[#FAF6EF]/50">
                   <td className="py-2.5 px-3 font-mono font-medium text-[#2F5D3A]">{b.id}</td>
                   <td className="py-2.5 px-3 text-[#5B6B7A]">{b.tanggalProduksi}</td>
-                  <td className="py-2.5 px-3 text-right font-mono font-bold">{b.jumlahKantongPcs.toLocaleString("id-ID")}</td>
+                  <td className="py-2.5 px-3 text-right font-mono font-bold">
+                    {b.outputLulusQc.toLocaleString("id-ID")} ({b.outputTeoretis.toLocaleString("id-ID")})
+                  </td>
                   <td className="py-2.5 px-3 text-right font-mono">{b.beratKulitBasahKg} kg</td>
-                  <td className="py-2.5 px-3 text-[#5B6B7A]">{b.metodePengeringan}</td>
+                  <td className="py-2.5 px-3 text-[#5B6B7A]">{b.metodePengeringan} ({b.kwhPengering} kWh)</td>
                   <td className="py-2.5 px-3 text-[#5B6B7A]">{b.ketebalanMikron} μm</td>
                   <td className="py-2.5 px-3">
                     <span className="inline-flex items-center gap-1 text-[10px] text-[#2F5D3A] bg-[#2F5D3A]/10 px-2 py-0.5 rounded font-medium">
                       <CheckCircle2 className="w-3 h-3" />
-                      SNI Lolos
+                      {b.statusQc}
                     </span>
                   </td>
                   <td className="py-2.5 px-3 text-center">
