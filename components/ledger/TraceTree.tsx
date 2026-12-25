@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -158,7 +158,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                 </span>
               </div>
               <div className="bg-white/60 p-3 rounded-2xl border border-white/70">
-                <span className="text-[#5B6B7A] block text-[11px]">Output Teoretis</span>
+                <span className="text-[#5B6B7A] block text-[11px]">Output Standar</span>
                 <span className="font-semibold text-sm text-[#1F2A37] tabular-nums">
                   {formatNumber(activeBatch.outputTeoretis)} pcs
                 </span>
@@ -200,7 +200,7 @@ export function TraceTree({ initialId, targetId = "BCH-2027-011" }: TraceTreePro
                 </div>
               </div>
               <span className="text-xs font-mono bg-white/70 px-2.5 py-1 rounded-full border border-white text-[#5B6B7A]">
-                Tarif Beli: Rp 500/kg
+                Tarif Beli: Rp500/kg
               </span>
             </div>
 

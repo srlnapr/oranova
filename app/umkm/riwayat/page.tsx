@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -50,7 +50,7 @@ export default function UmkmRiwayatPage() {
             Total Insentif Didapat
           </span>
           <div className="text-2xl sm:text-3xl font-bold text-slate-900 font-mono">
-            Rp {totalRupiah.toLocaleString("id-ID")}
+            Rp{totalRupiah.toLocaleString("id-ID")}
           </div>
           <p className="text-xs text-slate-500">Seluruh setoran telah dibayarkan / masuk saldo</p>
         </div>
@@ -114,9 +114,9 @@ export default function UmkmRiwayatPage() {
                   <td className="py-3 px-3 font-mono font-medium text-emerald-800">{dep.id}</td>
                   <td className="py-3 px-3 text-slate-500 whitespace-nowrap">{dep.tanggal}</td>
                   <td className="py-3 px-3 text-right font-mono font-bold text-slate-900">{dep.beratKg} kg</td>
-                  <td className="py-3 px-3 text-right font-mono text-slate-500">Rp 500</td>
+                  <td className="py-3 px-3 text-right font-mono text-slate-500">Rp500</td>
                   <td className="py-3 px-3 text-right font-mono font-bold text-emerald-800">
-                    +Rp {dep.nilaiRupiah.toLocaleString("id-ID")}
+                    +Rp{dep.nilaiRupiah.toLocaleString("id-ID")}
                   </td>
                   <td className="py-3 px-3 font-mono text-[11px] text-slate-600">{dep.batchId}</td>
                   <td className="py-3 px-3">

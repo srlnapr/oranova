@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { pesananMartKita } from "@/lib/data/pesanan";
 import { hitungDampakKantong } from "@/lib/calc";
+import { formatNumber } from "@/lib/utils";
 import { Download, Printer, FileSpreadsheet, ShieldCheck, Info, Check, Copy } from "lucide-react";
 
 export default function EksporPage() {
@@ -19,88 +20,57 @@ export default function EksporPage() {
       tanggal: p.tanggal,
       cabang: p.namaCabang,
       pcs: p.jumlahPcs,
-      hdpeDigantikanKg: d.kantongHdpeDigantikanKg.toFixed(2),
-      emisiHdpeKg: d.emisiProduksiHdpeKg.toFixed(2),
-      metanaTpaTerhindarKg: d.emisiMetanaTpaTerhindarKg.toFixed(2),
-      bebanPengeringanKg: d.emisiPengeringanOranovaKg.toFixed(2),
-      netEmisiTerhindarKg: d.netEmisiTerhindarKg.toFixed(2),
-      kulitJerukKg: d.kulitJerukBasahKg.toFixed(2),
+      hdpeDigantikanKg: formatNumber(d.kantongHdpeDigantikanKg, 1),
+      emisiHdpeKg: formatNumber(d.emisiProduksiHdpeKg, 1),
+      metanaTpaTerhindarKg: formatNumber(d.emisiMetanaTpaTerhindarKg, 1),
+      jejakScope3Kg: formatNumber(d.jejakScope3Kategori1Kg, 1),
+      netEmisiTerhindarKg: formatNumber(d.netEmisiTerhindarKg, 1),
+      kulitJerukKg: formatNumber(d.kulitJerukBasahKg, 1),
       batch: p.batchList.join("; ")
     };
   });
 
-  const handleCopyCsv = () => {
-    const headers = [
-      "Order ID",
-      "Tanggal",
-      "Cabang",
-      "Jumlah Pcs",
-      "HDPE Digantikan (kg)",
-      "Emisi Produksi HDPE (kg CO2e)",
-      "Metana TPA Terhindar (kg CO2e)",
-      "Beban Pengeringan Oranova (kg CO2e)",
-      "Net Emisi Terhindar (kg CO2e)",
-      "Kulit Jeruk Basah (kg)",
-      "Batch Traceability"
-    ];
-    const csvContent = [
-      headers.join(","),
-      ...exportRows.map((r) =>
-        [
-          r.orderId,
-          r.tanggal,
-          `"${r.cabang}"`,
-          r.pcs,
-          r.hdpeDigantikanKg,
-          r.emisiHdpeKg,
-          r.metanaTpaTerhindarKg,
-          r.bebanPengeringanKg,
-          r.netEmisiTerhindarKg,
-          r.kulitJerukKg,
-          `"${r.batch}"`
-        ].join(",")
-      )
-    ].join("\n");
+  const csvHeaders = [
+    "Order ID",
+    "Tanggal",
+    "Cabang",
+    "Jumlah Pcs",
+    "HDPE Digantikan (kg)",
+    "Emisi Produksi HDPE (kg CO2e)",
+    "Metana TPA Terhindar (kg CO2e)",
+    "Jejak Produk Scope 3 Kat. 1 (kg CO2e)",
+    "Emisi Bersih Dihindari (kg CO2e)",
+    "Kulit Jeruk Basah (kg)",
+    "Batch Traceability"
+  ];
 
-    navigator.clipboard.writeText(csvContent);
+  const buildCsv = () => [
+    csvHeaders.join(","),
+    ...exportRows.map((r) =>
+      [
+        r.orderId,
+        r.tanggal,
+        `"${r.cabang}"`,
+        r.pcs,
+        `"${r.hdpeDigantikanKg}"`,
+        `"${r.emisiHdpeKg}"`,
+        `"${r.metanaTpaTerhindarKg}"`,
+        `"${r.jejakScope3Kg}"`,
+        `"${r.netEmisiTerhindarKg}"`,
+        `"${r.kulitJerukKg}"`,
+        `"${r.batch}"`
+      ].join(",")
+    )
+  ].join("\n");
+
+  const handleCopyCsv = () => {
+    navigator.clipboard.writeText(buildCsv());
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleDownloadCsv = () => {
-    const headers = [
-      "Order ID",
-      "Tanggal",
-      "Cabang",
-      "Jumlah Pcs",
-      "HDPE Digantikan (kg)",
-      "Emisi Produksi HDPE (kg CO2e)",
-      "Metana TPA Terhindar (kg CO2e)",
-      "Beban Pengeringan Oranova (kg CO2e)",
-      "Net Emisi Terhindar (kg CO2e)",
-      "Kulit Jeruk Basah (kg)",
-      "Batch Traceability"
-    ];
-    const csvContent = [
-      headers.join(","),
-      ...exportRows.map((r) =>
-        [
-          r.orderId,
-          r.tanggal,
-          `"${r.cabang}"`,
-          r.pcs,
-          r.hdpeDigantikanKg,
-          r.emisiHdpeKg,
-          r.metanaTpaTerhindarKg,
-          r.bebanPengeringanKg,
-          r.netEmisiTerhindarKg,
-          r.kulitJerukKg,
-          `"${r.batch}"`
-        ].join(",")
-      )
-    ].join("\n");
-
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob([buildCsv()], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.setAttribute("href", url);
@@ -165,15 +135,15 @@ export default function EksporPage() {
           </div>
           <div>
             <span className="text-slate-400 block text-[11px]">Jejak Scope 3 Kat. 1:</span>
-            <span className="font-semibold text-sky-700">{totalDampak.jejakScope3Kategori1Kg.toFixed(1)} kg CO₂e</span>
+            <span className="font-semibold text-sky-700">{formatNumber(totalDampak.jejakScope3Kategori1Kg, 1)} kg CO₂e</span>
           </div>
           <div>
-            <span className="text-slate-400 block text-[11px]">Emisi Dihindari (Terpisah):</span>
-            <span className="font-semibold text-emerald-700">-{totalDampak.netEmisiTerhindarKg.toFixed(1)} kg CO₂e</span>
+            <span className="text-slate-400 block text-[11px]">Emisi Bersih Dihindari (Terpisah):</span>
+            <span className="font-semibold text-emerald-700">{formatNumber(totalDampak.netEmisiTerhindarKg, 1)} kg CO₂e</span>
           </div>
           <div>
             <span className="text-slate-400 block text-[11px]">Limbah Jeruk Tervalorisasi:</span>
-            <span className="font-semibold text-amber-700">{totalDampak.kulitJerukBasahKg.toFixed(1)} kg</span>
+            <span className="font-semibold text-amber-700">{formatNumber(totalDampak.kulitJerukBasahKg, 1)} kg</span>
           </div>
         </div>
       </div>
@@ -199,8 +169,8 @@ export default function EksporPage() {
                 <th className="py-3 px-3 text-right">HDPE Sub (kg)</th>
                 <th className="py-3 px-3 text-right">Emisi HDPE (kg CO₂e)</th>
                 <th className="py-3 px-3 text-right">Avoided CH₄ (kg CO₂e)</th>
-                <th className="py-3 px-3 text-right">Beban Mesin (kg CO₂e)</th>
-                <th className="py-3 px-3 text-right font-bold text-emerald-800">Net Avoided (kg CO₂e)</th>
+                <th className="py-3 px-3 text-right">Jejak Produk Scope 3 Kat. 1 (kg CO₂e)</th>
+                <th className="py-3 px-3 text-right font-bold text-emerald-800">Emisi Bersih Dihindari (kg CO₂e)</th>
                 <th className="py-3 px-3">Batch ID</th>
               </tr>
             </thead>
@@ -212,23 +182,23 @@ export default function EksporPage() {
                   <td className="py-3 px-3 font-medium text-slate-900">{r.cabang}</td>
                   <td className="py-3 px-3 text-right font-mono">{r.pcs.toLocaleString("id-ID")}</td>
                   <td className="py-3 px-3 text-right font-mono">{r.hdpeDigantikanKg}</td>
-                  <td className="py-3 px-3 text-right font-mono text-emerald-700">+{r.emisiHdpeKg}</td>
-                  <td className="py-3 px-3 text-right font-mono text-emerald-700">+{r.metanaTpaTerhindarKg}</td>
-                  <td className="py-3 px-3 text-right font-mono text-rose-600">-{r.bebanPengeringanKg}</td>
-                  <td className="py-3 px-3 text-right font-mono font-bold text-emerald-800">-{r.netEmisiTerhindarKg}</td>
+                  <td className="py-3 px-3 text-right font-mono text-emerald-700">{r.emisiHdpeKg}</td>
+                  <td className="py-3 px-3 text-right font-mono text-emerald-700">{r.metanaTpaTerhindarKg}</td>
+                  <td className="py-3 px-3 text-right font-mono text-sky-700">{r.jejakScope3Kg}</td>
+                  <td className="py-3 px-3 text-right font-mono font-bold text-emerald-800">{r.netEmisiTerhindarKg}</td>
                   <td className="py-3 px-3 font-mono text-[11px] text-slate-500">{r.batch}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
               <tr className="border-t-2 border-emerald-700/20 bg-emerald-50/40 font-semibold text-slate-900">
-                <td colSpan={3} className="py-3 px-3">TOTAL KESELURUHAN (Scope 3 Category 1)</td>
+                <td colSpan={3} className="py-3 px-3">TOTAL KESELURUHAN</td>
                 <td className="py-3 px-3 text-right font-mono">{totalPcs.toLocaleString("id-ID")}</td>
-                <td className="py-3 px-3 text-right font-mono">{totalDampak.kantongHdpeDigantikanKg.toFixed(2)}</td>
-                <td className="py-3 px-3 text-right font-mono text-emerald-800">+{totalDampak.emisiProduksiHdpeKg.toFixed(2)}</td>
-                <td className="py-3 px-3 text-right font-mono text-emerald-800">+{totalDampak.emisiMetanaTpaTerhindarKg.toFixed(2)}</td>
-                <td className="py-3 px-3 text-right font-mono text-rose-700">-{totalDampak.emisiPengeringanOranovaKg.toFixed(2)}</td>
-                <td className="py-3 px-3 text-right font-mono font-bold text-emerald-900">-{totalDampak.netEmisiTerhindarKg.toFixed(2)}</td>
+                <td className="py-3 px-3 text-right font-mono">{formatNumber(totalDampak.kantongHdpeDigantikanKg, 1)}</td>
+                <td className="py-3 px-3 text-right font-mono text-emerald-800">{formatNumber(totalDampak.emisiProduksiHdpeKg, 1)}</td>
+                <td className="py-3 px-3 text-right font-mono text-emerald-800">{formatNumber(totalDampak.emisiMetanaTpaTerhindarKg, 1)}</td>
+                <td className="py-3 px-3 text-right font-mono text-sky-700">{formatNumber(totalDampak.jejakScope3Kategori1Kg, 1)}</td>
+                <td className="py-3 px-3 text-right font-mono font-bold text-emerald-900">{formatNumber(totalDampak.netEmisiTerhindarKg, 1)}</td>
                 <td className="py-3 px-3 text-slate-400 text-[11px]">Lengkap</td>
               </tr>
             </tfoot>

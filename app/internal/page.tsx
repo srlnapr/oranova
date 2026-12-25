@@ -202,7 +202,7 @@ function InternalOverviewContent() {
               </div>
             </div>
             <div className="mt-4 pt-3 border-t border-[#FAF6EF] text-[11px] text-[#5B6B7A]">
-              1 Batch: {PRODUKSI_BATCH.kulitBasahKg} kg → {formatNumber(PRODUKSI_BATCH.outputAktualQc)} aktual
+              1 Batch: {PRODUKSI_BATCH.kulitBasahKg} kg → {formatNumber(PRODUKSI_BATCH.outputAktualQc)} realisasi simulasi
             </div>
           </div>
         </div>
@@ -222,7 +222,7 @@ function InternalOverviewContent() {
               </h2>
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF6EF] border border-[#E2D7C3] text-xs font-mono text-[#1F2A37]">
-              <span>Teoretis: {formatNumber(PRODUKSI_BATCH.outputTeoretis)} · Aktual QC: {formatNumber(PRODUKSI_BATCH.outputAktualQc)} pcs</span>
+              <span>Output standar: {formatNumber(PRODUKSI_BATCH.outputTeoretis)} · Realisasi simulasi: {formatNumber(PRODUKSI_BATCH.outputAktualQc)} pcs</span>
             </div>
           </div>
 

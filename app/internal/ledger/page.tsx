@@ -27,7 +27,7 @@ export default function InternalLedgerPage() {
           Ledger Ketertelusuran 3 Tingkat
         </h1>
         <p className="text-sm text-[#5B6B7A] mt-0.5">
-          Verifikasi rantai pasok sirkular dari pesanan retail MartKita hingga setoran limbah kulit jeruk UMKM mitra.
+          Verifikasi rantai pasok sirkular dari pesanan retail MartKita hingga setoran 6 pemasok.
         </p>
       </div>
 
@@ -102,7 +102,7 @@ export default function InternalLedgerPage() {
               <tr className="border-b border-[#FAF6EF] text-[#5B6B7A] font-semibold">
                 <th className="py-2.5 px-3">Batch ID</th>
                 <th className="py-2.5 px-3">Tanggal Produksi</th>
-                <th className="py-2.5 px-3 text-right">Aktual QC (Teoretis)</th>
+                <th className="py-2.5 px-3 text-right">Realisasi Simulasi (Output Standar)</th>
                 <th className="py-2.5 px-3 text-right">Bahan Basah</th>
                 <th className="py-2.5 px-3">Pengeringan</th>
                 <th className="py-2.5 px-3">Ketebalan</th>

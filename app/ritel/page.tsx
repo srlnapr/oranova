@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
@@ -30,21 +30,35 @@ function RitelRingkasanContent() {
   const peran = searchParams.get("peran") || "keberlanjutan";
   const [selectedOrder, setSelectedOrder] = useState("ORD-2027-0142");
 
-  const totalImpact = hitungDampakKantong(180_000);
-  const ord142Impact = hitungDampakKantong(25_000);
+  const totalPcs = PESANAN_LIST.reduce((acc, p) => acc + p.unit, 0);
+  const totalImpact = hitungDampakKantong(totalPcs);
+  const ord142 = PESANAN_LIST.find((p) => p.id === "ORD-2027-0142") || PESANAN_LIST[0];
+  const ord142Impact = hitungDampakKantong(ord142.unit);
 
-  // Monthly emissions data (Jan–Jun 2027) computed from centralized formula
-  const monthlyData = [
-    { bulan: "Jan", kantong: 9000, active: false },
-    { bulan: "Feb", kantong: 18000, active: false },
-    { bulan: "Mar", kantong: 27000, active: false },
-    { bulan: "Apr", kantong: 36000, active: false },
-    { bulan: "Mei", kantong: 45000, active: false },
-    { bulan: "Jun", kantong: 45000, active: true },
-  ].map((m) => ({
-    ...m,
-    co2e: Math.round(hitungDampakKantong(m.kantong).netCo2eDihindari),
-  }));
+  const targetHdpeKg = 3000;
+  const jalurSeharusnyaPct = 50;
+  const pencapaianPct = (totalImpact.kresekKg / targetHdpeKg) * 100;
+  const selisihJalurPoin = jalurSeharusnyaPct - pencapaianPct;
+  const selisihKgKeJalur = Math.max(0, Math.round((targetHdpeKg * jalurSeharusnyaPct) / 100 - totalImpact.kresekKg));
+
+  // Monthly emissions data (Jan–Jun 2027) aggregated from PESANAN_LIST
+  const monthSpecs = [
+    { prefix: "2027-01", bulan: "Jan", active: false },
+    { prefix: "2027-02", bulan: "Feb", active: false },
+    { prefix: "2027-03", bulan: "Mar", active: false },
+    { prefix: "2027-04", bulan: "Apr", active: false },
+    { prefix: "2027-05", bulan: "Mei", active: false },
+    { prefix: "2027-06", bulan: "Jun", active: true },
+  ];
+  const monthlyData = monthSpecs.map((m) => {
+    const kantong = PESANAN_LIST.filter((p) => p.tanggal.startsWith(m.prefix)).reduce((acc, p) => acc + p.unit, 0);
+    return {
+      bulan: m.bulan,
+      kantong,
+      active: m.active,
+      co2e: Math.round(hitungDampakKantong(kantong).netCo2eDihindari),
+    };
+  });
 
   const maxCo2e = 480;
 
@@ -81,12 +95,12 @@ function RitelRingkasanContent() {
             </div>
             <div>
               <p className="text-3xl font-bold text-[#1F2A37] tabular-nums">
-                Rp 420 <span className="text-sm font-normal text-[#5B6B7A]">/ pcs</span>
+                Rp420 <span className="text-sm font-normal text-[#5B6B7A]">/ pcs</span>
               </p>
               <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Tier 2 Regional (50rb–200rb pcs)</p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-              Hemat 6,7% vs harga standar Rp 450
+              Hemat 6,7% vs harga standar Rp450
             </p>
           </div>
 
@@ -104,7 +118,7 @@ function RitelRingkasanContent() {
               <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Sudirman, Karangwangkal, Sokaraja</p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-              Jasa cetak tinta kedelai +Rp 25/pcs
+              Jasa cetak tinta kedelai +Rp25/pcs
             </p>
           </div>
 
@@ -135,9 +149,9 @@ function RitelRingkasanContent() {
             </div>
             <div>
               <p className="text-3xl font-bold text-[#1F2A37] tabular-nums">
-                Rp 75,6 <span className="text-sm font-normal text-[#5B6B7A]">juta</span>
+                Rp75,6 <span className="text-sm font-normal text-[#5B6B7A]">juta</span>
               </p>
-              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">180.000 pcs @ Tier 2 (Rp 420)</p>
+              <p className="text-xs text-[#2F5D3A] font-semibold mt-1">180.000 pcs @ Tier 2 (Rp420)</p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
               Termasuk paket langganan Analitik PSPK 2
@@ -153,12 +167,12 @@ function RitelRingkasanContent() {
             </div>
             <div>
               <p className="text-3xl font-bold text-[#D98238] tabular-nums">
-                Rp 5,4 <span className="text-sm font-normal text-[#5B6B7A]">juta</span>
+                Rp5,4 <span className="text-sm font-normal text-[#5B6B7A]">juta</span>
               </p>
               <p className="text-xs text-[#2F5D3A] font-semibold mt-1">Penghematan diskon volume 6,7%</p>
             </div>
             <p className="text-[11px] text-[#5B6B7A] pt-3 mt-3 border-t border-neutral-100">
-              Proyeksi Tier 3 (&gt;200k): Rp 390/pcs
+              Proyeksi Tier 3 (&gt;200k): Rp390/pcs
             </p>
           </div>
 
@@ -397,10 +411,10 @@ function RitelRingkasanContent() {
             {/* Target Percentage Display */}
             <div className="text-center py-4">
               <p className="text-5xl font-display font-bold text-white tabular-nums">
-                48,7%
+                {formatNumber(pencapaianPct, 1)}%
               </p>
               <p className="text-xs text-white/80 mt-1">
-                Tercapai: 1.462 kg dari target 3.000 kg kresek
+                Tercapai: {formatNumber(Math.round(totalImpact.kresekKg))} kg dari target {formatNumber(targetHdpeKg)} kg kresek
               </p>
             </div>
 
@@ -409,18 +423,21 @@ function RitelRingkasanContent() {
               <div className="w-full bg-white/20 h-3 rounded-full overflow-hidden p-0.5">
                 <div 
                   className="h-full bg-gradient-to-r from-[#F0C9A3] to-[#8DA38E] rounded-full"
-                  style={{ width: "48.7%" }}
+                  style={{ width: `${Math.min(100, pencapaianPct)}%` }}
                 />
               </div>
               <div className="flex justify-between text-[10px] text-white/70 font-mono">
                 <span>0 kg</span>
-                <span>Jalur seharusnya: 50%</span>
-                <span>3.000 kg</span>
+                <span>Jalur seharusnya: {jalurSeharusnyaPct}%</span>
+                <span>{formatNumber(targetHdpeKg)} kg</span>
               </div>
             </div>
 
             <div className="mt-5 p-3 rounded-2xl bg-white/10 text-xs text-white/90 leading-relaxed border border-white/15">
-              💡 <strong className="text-white">Status Jalur:</strong> Anda berada 1,3 poin di bawah jalur target per akhir Juni. Butuh sekitar <strong>38 kg</strong> kresek tergantikan lagi untuk kembali ke jalur.
+              💡 <strong className="text-white">Status Jalur:</strong>{" "}
+              {selisihJalurPoin > 0
+                ? <>Anda berada {formatNumber(selisihJalurPoin, 1)} poin di bawah jalur target per akhir Juni. Butuh sekitar <strong>{formatNumber(selisihKgKeJalur)} kg</strong> kresek tergantikan lagi untuk kembali ke jalur.</>
+                : <>Anda berada {formatNumber(Math.abs(selisihJalurPoin), 1)} poin di atas jalur target per akhir Juni.</>}
             </div>
           </div>
 

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
@@ -69,7 +69,7 @@ function SetorFormContent() {
           <div>
             <div className="text-[10px] uppercase tracking-wider text-[#5B6B7A] font-semibold">Saldo Aktif (Waktu Nyata)</div>
             <div className="text-lg font-bold text-[#2F5D3A] font-mono">
-              Rp {saldoSaatIni.toLocaleString("id-ID")}
+              Rp{saldoSaatIni.toLocaleString("id-ID")}
             </div>
           </div>
         </div>
@@ -111,7 +111,7 @@ function SetorFormContent() {
               Setoran Berhasil Dicatat &amp; Saldo Bertambah!
             </h2>
             <p className="text-xs sm:text-sm text-[#5B6B7A] mt-1">
-              Insentif sebesar <strong>+Rp {estimasiInsentif.toLocaleString("id-ID")}</strong> langsung masuk ke saldo akun Anda.
+              Insentif sebesar <strong>+Rp{estimasiInsentif.toLocaleString("id-ID")}</strong> langsung masuk ke saldo akun Anda.
             </p>
           </div>
 
@@ -127,7 +127,7 @@ function SetorFormContent() {
             {jenis === "bank_sampah" && (
               <div className="flex justify-between">
                 <span className="text-[#5B6B7A]">Alokasi Nasabah ({jumlahNasabah} orang):</span>
-                <span className="font-bold text-[#2F5D3A] font-mono">Rp {insentifPerNasabah.toLocaleString("id-ID")} / nasabah</span>
+                <span className="font-bold text-[#2F5D3A] font-mono">Rp{insentifPerNasabah.toLocaleString("id-ID")} / nasabah</span>
               </div>
             )}
             {jenis === "industri" && (
@@ -138,7 +138,7 @@ function SetorFormContent() {
             )}
             <div className="flex justify-between pt-2 border-t border-[#E2D7C3]">
               <span className="text-[#5B6B7A]">Saldo Baru (Waktu Nyata):</span>
-              <span className="font-bold text-[#2F5D3A] font-mono text-sm">Rp {saldoSaatIni.toLocaleString("id-ID")}</span>
+              <span className="font-bold text-[#2F5D3A] font-mono text-sm">Rp{saldoSaatIni.toLocaleString("id-ID")}</span>
             </div>
           </div>
 
@@ -196,7 +196,7 @@ function SetorFormContent() {
                   className="w-full p-2.5 bg-white border border-[#E2D7C3] rounded-xl text-xs font-mono font-semibold text-[#1F2A37]"
                 />
                 <p className="text-[11px] text-[#2F5D3A]">
-                  Estimasi bagi hasil per nasabah: <strong>Rp {insentifPerNasabah.toLocaleString("id-ID")}</strong> / nasabah
+                  Estimasi bagi hasil per nasabah: <strong>Rp{insentifPerNasabah.toLocaleString("id-ID")}</strong> / nasabah
                 </p>
               </div>
             )}
@@ -247,7 +247,7 @@ function SetorFormContent() {
               type="submit"
               className="w-full py-3.5 rounded-full bg-[#2F5D3A] hover:bg-[#264A2F] text-white font-semibold text-xs shadow-md flex items-center justify-center gap-2 transition-colors"
             >
-              <span>Konfirmasi Setoran &amp; Tambah Saldo (+Rp {estimasiInsentif.toLocaleString("id-ID")})</span>
+              <span>Konfirmasi Setoran &amp; Tambah Saldo (+Rp{estimasiInsentif.toLocaleString("id-ID")})</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
@@ -262,7 +262,7 @@ function SetorFormContent() {
               <div className="space-y-2.5 text-xs">
                 <div className="flex justify-between py-1.5 border-b border-[#FAF6EF]">
                   <span className="text-[#5B6B7A]">Tarif ({jenis.replace("_", " ")}):</span>
-                  <span className="font-mono font-medium">Rp {tarifPerKg} / kg</span>
+                  <span className="font-mono font-medium">Rp{tarifPerKg} / kg</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-[#FAF6EF]">
                   <span className="text-[#5B6B7A]">Bobot Kulit:</span>
@@ -270,7 +270,7 @@ function SetorFormContent() {
                 </div>
                 <div className="flex justify-between py-2.5 px-3 rounded-xl bg-[#2F5D3A] text-white font-bold text-sm">
                   <span>Insentif Masuk Saldo:</span>
-                  <span className="font-mono">+Rp {estimasiInsentif.toLocaleString("id-ID")}</span>
+                  <span className="font-mono">+Rp{estimasiInsentif.toLocaleString("id-ID")}</span>
                 </div>
               </div>
 

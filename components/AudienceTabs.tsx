@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -138,7 +138,7 @@ export function AudienceTabs() {
                   &ldquo;Kulit jeruk Anda bukan sampah. Setor, kami jemput, Anda dibayar.&rdquo;
                 </p>
                 <div className="text-[11px] font-mono text-[#2F5D3A] font-semibold pt-2 border-t border-slate-100">
-                  Insentif Rp 500/kg · Jemput terjadwal
+                  Insentif Rp500/kg · Jemput terjadwal
                 </div>
               </div>
 

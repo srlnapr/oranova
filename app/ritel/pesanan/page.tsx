@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -83,7 +83,7 @@ export function PesananListPage() {
                     <div className="text-[11px] text-[#5B6B7A] font-mono">{t.rentang}</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono font-bold text-sm text-[#2F5D3A]">Rp {t.hargaPerUnit}/pcs</div>
+                    <div className="font-mono font-bold text-sm text-[#2F5D3A]">Rp{t.hargaPerUnit}/pcs</div>
                     <div className="text-[10px] text-[#D98238] font-semibold">{t.diskon}</div>
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export function PesananListPage() {
                 />
                 <span className="font-semibold text-[#1F2A37]">Cetak Logo Ritel (Tinta Kedelai)</span>
               </div>
-              <span className="font-mono text-[#D98238] font-semibold">+Rp {HARGA.cetakLogoPerKantong}/pcs</span>
+              <span className="font-mono text-[#D98238] font-semibold">+Rp{HARGA.cetakLogoPerKantong}/pcs</span>
             </label>
 
             {cetakLogo && (

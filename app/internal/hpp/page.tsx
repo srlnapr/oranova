@@ -22,7 +22,7 @@ export default function InternalHppPage() {
             Kalkulator HPP Berdasarkan Aktivitas
           </h1>
           <p className="text-sm text-[#5B6B7A] mt-0.5">
-            1 batch: {PRODUKSI_BATCH.kulitBasahKg} kg kulit basah (kadar air 88%) → {PRODUKSI_BATCH.serbukKeringKg} kg serbuk kering → {formatNumber(PRODUKSI_BATCH.outputTeoretis)} teoretis ({formatNumber(PRODUKSI_BATCH.outputAktualQc)} lulus QC).
+            1 batch: {PRODUKSI_BATCH.kulitBasahKg} kg kulit basah (kadar air 88%) → {PRODUKSI_BATCH.serbukKeringKg} kg serbuk kering → {formatNumber(PRODUKSI_BATCH.outputTeoretis)} output standar ({formatNumber(PRODUKSI_BATCH.outputAktualQc)} realisasi simulasi).
           </p>
         </div>
       </div>
@@ -117,7 +117,7 @@ export default function InternalHppPage() {
             <Layers className="w-4 h-4 text-[#2F5D3A]" />
             Matriks Biaya Variabel per Batch (ABC)
           </h3>
-          <span className="text-xs text-[#5B6B7A]">Basis pembagi teoretis: {formatNumber(PRODUKSI_BATCH.outputTeoretis)} kantong</span>
+          <span className="text-xs text-[#5B6B7A]">Basis pembagi output standar: {formatNumber(PRODUKSI_BATCH.outputTeoretis)} kantong</span>
         </div>
 
         <div className="overflow-x-auto">

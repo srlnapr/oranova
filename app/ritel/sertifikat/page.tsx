@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { pesananMartKita } from "@/lib/data/pesanan";
 import { hitungDampakKantong } from "@/lib/calc";
+import { formatNumber } from "@/lib/utils";
 import { Award, Download, Printer, QrCode, ExternalLink, Calendar, CheckCircle2, Leaf, ShieldCheck, Sparkles } from "lucide-react";
 
 export default function SertifikatPage() {
@@ -73,7 +74,7 @@ export default function SertifikatPage() {
                   <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
                     <span>{ord.jumlahPcs.toLocaleString("id-ID")} pcs</span>
                     <span className="font-medium text-emerald-700">
-                      -{d.netEmisiTerhindarKg.toFixed(1)} kg CO₂e
+                      {formatNumber(d.netEmisiTerhindarKg, 1)} kg CO₂e
                     </span>
                   </div>
                 </button>
@@ -98,7 +99,7 @@ export default function SertifikatPage() {
                   </div>
                   <div>
                     <div className="text-base font-bold text-slate-900 tracking-tight">ORANOVA IMPACT REGISTRY</div>
-                    <div className="text-[10px] text-slate-500 tracking-wider uppercase">Circular Biomaterial Certification</div>
+                    <div className="text-[10px] text-slate-500 tracking-wider uppercase">Dokumen Dampak Internal (Simulasi)</div>
                   </div>
                 </div>
                 <div className="mt-4">
@@ -150,11 +151,11 @@ export default function SertifikatPage() {
                   1. Jejak Scope 3 Kategori 1
                 </div>
                 <div className="text-2xl font-bold text-sky-900 mt-1">
-                  {dampak.co2eProduksiSendiri.toFixed(2)}
+                  {formatNumber(dampak.co2eProduksiSendiri, 1)}
                   <span className="text-xs font-normal text-sky-700 ml-1">kg CO₂e</span>
                 </div>
                 <p className="text-[10px] text-slate-500 mt-1">
-                  Emisi inventaris kantong dibeli (vs HDPE: {dampak.emisiProduksiHdpeKg.toFixed(2)} kg CO₂e)
+                  Emisi inventaris kantong dibeli (vs HDPE: {formatNumber(dampak.emisiProduksiHdpeKg, 1)} kg CO₂e)
                 </p>
               </div>
 
@@ -163,7 +164,7 @@ export default function SertifikatPage() {
                   2. Emisi Dihindari (Info Tambahan)
                 </div>
                 <div className="text-2xl font-bold text-emerald-900 mt-1">
-                  {dampak.netEmisiTerhindarKg.toFixed(2)}
+                  {formatNumber(dampak.netEmisiTerhindarKg, 1)}
                   <span className="text-xs font-normal text-emerald-700 ml-1">kg CO₂e</span>
                 </div>
                 <p className="text-[10px] text-slate-500 mt-1">
@@ -176,7 +177,7 @@ export default function SertifikatPage() {
                   Limbah Jeruk Tervalorisasi
                 </div>
                 <div className="text-2xl font-bold text-amber-900 mt-1">
-                  {dampak.kulitJerukBasahKg.toFixed(1)}
+                  {formatNumber(dampak.kulitJerukBasahKg, 1)}
                   <span className="text-xs font-normal text-amber-700 ml-1">kg</span>
                 </div>
                 <p className="text-[10px] text-slate-500 mt-1">
@@ -200,8 +201,8 @@ export default function SertifikatPage() {
             <div className="relative pt-8 mt-6 border-t border-emerald-900/10 flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-4 text-xs text-slate-500">
                 <div className="text-center sm:text-left">
-                  <div className="font-serif italic font-bold text-slate-800 text-sm">Tim Oranova Auditor</div>
-                  <div className="text-[10px] text-slate-400">Verifikator Independen NYBPC 2027</div>
+                  <div className="font-semibold text-slate-800 text-xs">Disusun oleh Tim Akuntansi Oranova</div>
+                  <div className="text-[10px] text-slate-500">Belum diverifikasi pihak ketiga</div>
                 </div>
               </div>
 

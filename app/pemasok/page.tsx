@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
@@ -133,7 +133,7 @@ function PemasokDashboardContent() {
               </div>
             </div>
             <div className="mt-3 text-3xl font-light text-[#1F2A37] tracking-tight">
-              Rp {activeProfile.saldo.toLocaleString("id-ID")}
+              {formatRupiah(activeProfile.saldo)}
             </div>
             <div className="mt-1 flex items-center gap-1.5 text-xs text-[#2F5D3A] font-semibold">
               <TrendingUp className="w-3.5 h-3.5" />
@@ -181,7 +181,7 @@ function PemasokDashboardContent() {
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-[#FAF6EF] text-[11px] text-[#5B6B7A]">
-            Ekstraksi pektin-selulosa zero-waste
+            Ekstraksi pektin-selulosa kulit jeruk
           </div>
         </div>
 
@@ -247,7 +247,7 @@ function PemasokDashboardContent() {
                     <td className="py-3 px-3 text-[#5B6B7A]">{dep.tanggal}</td>
                     <td className="py-3 px-3 text-right font-mono font-bold">{dep.beratKg} kg</td>
                     <td className="py-3 px-3 text-right font-mono font-semibold text-[#2F5D3A]">
-                      +Rp {dep.nilaiRupiah.toLocaleString("id-ID")}
+                      +Rp{dep.nilaiRupiah.toLocaleString("id-ID")}
                     </td>
                     <td className="py-3 px-3 font-mono text-[11px] text-[#5B6B7A]">{dep.batchId}</td>
                     <td className="py-3 px-3 text-center">

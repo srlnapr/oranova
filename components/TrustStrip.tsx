@@ -31,7 +31,7 @@ export function TrustStrip() {
     {
       name: "MartKita",
       organization: "Jaringan Ritel Modern 5 Cabang",
-      tag: "Klien Pilot Percontohan",
+      tag: "Klien Simulasi",
       icon: Building2,
     },
   ];

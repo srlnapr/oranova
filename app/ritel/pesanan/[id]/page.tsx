@@ -175,7 +175,7 @@ export default async function DetailPesananPage({ params }: DetailPesananProps) 
                 </div>
                 <div>
                   <p className="font-mono font-bold text-[#1F2A37]">{bId}</p>
-                  <p className="text-[11px] text-[#5B6B7A]">500 kg kulit input · 12.780 teoretis (12.500 aktual) · HPP penuh {formatRupiah(hpp45k)}</p>
+                  <p className="text-[11px] text-[#5B6B7A]">500 kg kulit input · 12.780 output standar (12.500 realisasi simulasi) · HPP penuh {formatRupiah(hpp45k)}</p>
                 </div>
               </div>
               <Link

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
@@ -121,7 +121,7 @@ function PemasokLayoutInner({ children }: { children: React.ReactNode }) {
               </span>
             </div>
             <div className="text-lg font-bold text-[#1F2A37] font-mono">
-              Rp {account.saldo.toLocaleString("id-ID")}
+              Rp{account.saldo.toLocaleString("id-ID")}
             </div>
             <p className="text-[10px] text-[#5B6B7A] leading-relaxed">
               Akun aktif: {account.nama} ({account.id})

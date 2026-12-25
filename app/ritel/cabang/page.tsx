@@ -3,6 +3,7 @@
 import React from "react";
 import { pesananMartKita } from "@/lib/data/pesanan";
 import { hitungDampakKantong } from "@/lib/calc";
+import { formatNumber } from "@/lib/utils";
 import { Store, TrendingUp, Award, MapPin, ChevronRight, Leaf } from "lucide-react";
 import Link from "next/link";
 
@@ -111,7 +112,7 @@ export default function CabangPage() {
 
                   <div className="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
                     <span>{b.pesananCount} pesanan selesai</span>
-                    <span className="text-emerald-700 font-medium">-{b.netEmisiKg.toFixed(1)} kg CO₂e</span>
+                    <span className="text-emerald-700 font-medium">{formatNumber(b.netEmisiKg, 1)} kg CO₂e dihindari</span>
                   </div>
                 </div>
               );
@@ -128,7 +129,7 @@ export default function CabangPage() {
             </div>
             <div className="text-lg font-bold text-slate-900">{branches[0].namaCabang}</div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Memimpin eliminasi plastik fosil dengan {branches[0].totalPcs.toLocaleString("id-ID")} pcs kantong Oranova, menghindari {branches[0].netEmisiKg.toFixed(1)} kg CO₂e.
+              Memimpin eliminasi plastik fosil dengan {branches[0].totalPcs.toLocaleString("id-ID")} pcs kantong Oranova, menghindari {formatNumber(branches[0].netEmisiKg, 1)} kg CO₂e.
             </p>
           </div>
 
@@ -138,7 +139,7 @@ export default function CabangPage() {
               Cakupan Wilayah Banyumas
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Seluruh gerai MartKita di Purwokerto Sudirman, Karangwangkal, Sokaraja, Ajibarang, dan Banyumas Kota telah beralih 100% dari kantong HDPE ke Oranova untuk kantong ukuran sedang.
+              Lima gerai MartKita di Purwokerto Sudirman, Karangwangkal, Sokaraja, Ajibarang, dan Banyumas Kota menggunakan kantong Oranova dalam simulasi pengadaan kantong ukuran sedang.
             </p>
             <div className="pt-2">
               <Link

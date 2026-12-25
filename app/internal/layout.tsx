@@ -40,7 +40,7 @@ const INTERNAL_ACCOUNTS: Record<AkunInternal, {
   },
   auditor: {
     label: "Auditor",
-    namaUser: "Tim Auditor Independen",
+    namaUser: "Tampilan Auditor (Simulasi)",
     jabatan: "Oranova Ledger: Panel Verifikasi & Audit Trail",
     inisial: "AU",
     fokus: "Fokus: Ledger 3 Tingkat, ECA & Kepatuhan PSPK 2",

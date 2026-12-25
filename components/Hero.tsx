@@ -86,7 +86,7 @@ export function Hero() {
                 <p className="text-[10px] text-white/70">ID Batch</p>
                 <p className="text-sm font-mono font-bold tracking-tight text-white">BCH-2027-011</p>
                 <p className="text-[11px] text-white/80">
-                  {PRODUKSI_BATCH.kulitBasahKg} kg kulit → <strong className="text-white">{formatNumber(PRODUKSI_BATCH.outputAktualQc)} aktual</strong> ({formatNumber(PRODUKSI_BATCH.outputTeoretis)} teoretis)
+                  {PRODUKSI_BATCH.kulitBasahKg} kg kulit → <strong className="text-white">{formatNumber(PRODUKSI_BATCH.outputAktualQc)} realisasi simulasi</strong> ({formatNumber(PRODUKSI_BATCH.outputTeoretis)} output standar)
                 </p>
               </div>
 

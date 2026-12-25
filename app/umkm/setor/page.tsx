@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -43,7 +43,7 @@ export default function UmkmSetorPage() {
           </div>
           <div className="flex justify-between">
             <span className="text-slate-500">Estimasi Insentif Tabungan:</span>
-            <span className="font-bold text-emerald-700 font-mono text-sm">Rp {estimasiInsentif.toLocaleString("id-ID")}</span>
+            <span className="font-bold text-emerald-700 font-mono text-sm">Rp{estimasiInsentif.toLocaleString("id-ID")}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-slate-500">Varietas Kulit:</span>
@@ -185,7 +185,7 @@ export default function UmkmSetorPage() {
             <div className="space-y-2.5 text-xs">
               <div className="flex justify-between py-1.5 border-b border-slate-200/60">
                 <span className="text-slate-500">Tarif Standar Oranova:</span>
-                <span className="font-mono font-medium text-slate-800">Rp 500 / kg</span>
+                <span className="font-mono font-medium text-slate-800">Rp500 / kg</span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-slate-200/60">
                 <span className="text-slate-500">Estimasi Bobot:</span>
@@ -193,7 +193,7 @@ export default function UmkmSetorPage() {
               </div>
               <div className="flex justify-between py-2 font-bold text-sm bg-emerald-50 p-2.5 rounded-xl border border-emerald-200/80">
                 <span className="text-emerald-900">Total Insentif Tunai:</span>
-                <span className="text-emerald-900 font-mono">Rp {estimasiInsentif.toLocaleString("id-ID")}</span>
+                <span className="text-emerald-900 font-mono">Rp{estimasiInsentif.toLocaleString("id-ID")}</span>
               </div>
             </div>
 

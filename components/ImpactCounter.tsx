@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { PILOT_STATS } from "@/lib/constants";
 import { formatNumber } from "@/lib/utils";
 import { ShoppingBag, Trash2, ShieldAlert, CloudSun, Store } from "lucide-react";
@@ -46,7 +46,7 @@ export function ImpactCounter() {
       value: "18",
       unit: "pemasok",
       label: "UMKM jeruk peras bermitra",
-      sub: "Menerima insentif Rp 500/kg",
+      sub: "Menerima insentif Rp500/kg",
       icon: Store,
       color: "text-[#F2A65A]",
       badge: "Social Impact",

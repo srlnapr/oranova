@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
@@ -26,7 +26,7 @@ export function FaqSection() {
     },
     {
       q: "Bagaimana mekanisme UMKM penjual es jeruk bergabung menjadi pemasok?",
-      a: "Pedagang es jeruk peras atau kedai jus cukup mendaftar melalui Portal Pemasok UMKM Oranova. Kulit jeruk segar ditimbang dan difoto via HP, lalu kurir Oranova akan menjemput sesuai jadwal yang dipilih. Insentif Rp 500/kg ditransfer setiap pekan.",
+      a: "Pedagang es jeruk peras atau kedai jus cukup mendaftar melalui Portal Pemasok UMKM Oranova. Kulit jeruk segar ditimbang dan difoto via HP, lalu kurir Oranova akan menjemput sesuai jadwal yang dipilih. Insentif Rp500/kg ditransfer setiap pekan.",
     },
   ];
 

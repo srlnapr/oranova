@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -87,10 +87,10 @@ export default function UmkmLayout({ children }: { children: React.ReactNode }) 
               </span>
             </div>
             <div className="text-lg font-bold text-[#1F2A37] font-mono">
-              Rp 75.000
+              Rp75.000
             </div>
             <p className="text-[10px] text-[#5B6B7A] leading-relaxed">
-              150 kg limbah kulit jeruk tervalorisasi @ Rp 500/kg.
+              150 kg limbah kulit jeruk tervalorisasi @ Rp500/kg.
             </p>
           </div>
 

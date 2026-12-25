@@ -17,7 +17,7 @@ export default function InternalEcaPage() {
           Akuntansi Biaya Lingkungan per Batch
         </h1>
         <p className="text-sm text-[#5B6B7A] mt-0.5">
-          Disajikan sebagai dua angka terpisah per batch ({PRODUKSI_BATCH.kulitBasahKg} kg kulit basah → {formatNumber(PRODUKSI_BATCH.outputTeoretis)} kantong teoretis).
+          Disajikan sebagai dua angka terpisah per batch ({PRODUKSI_BATCH.kulitBasahKg} kg kulit basah → {formatNumber(PRODUKSI_BATCH.outputTeoretis)} kantong output standar).
         </p>
       </div>
 

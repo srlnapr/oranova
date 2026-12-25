@@ -24,7 +24,7 @@ export function TraceSection() {
     batchId: batch.id,
     tanggal: "18 Mei 2027",
     beratKulit: `${batch.kulitInputKg} kg`,
-    outputKantong: `${formatNumber(batch.outputLulusQc)} aktual (${formatNumber(batch.outputTeoretis)} teoretis)`,
+    outputKantong: `${formatNumber(batch.outputLulusQc)} realisasi simulasi (${formatNumber(batch.outputTeoretis)} output standar)`,
     hppPerKantong: formatRupiah(Math.round(abcJuni.hppPerKantong)),
     mitraPemasok: pemasokSetoran,
     pesananTerkait: {
